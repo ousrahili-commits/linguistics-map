@@ -55,6 +55,18 @@ summary{cursor:pointer;font-weight:600}
 .known{margin-top:14px;width:100%}
 .known.on{background:var(--b2);color:var(--bg)}
 p{margin:0 0 8px}
+h2+.sub{margin-top:-2px}
+.sub{color:var(--soft);font-size:14px}
+.strip{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.strip{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border-radius:18px;padding:20px}
+.steps{list-style:none;padding:0;margin:8px 0 0}
+.steps label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;cursor:pointer}
+.steps label:hover{background:var(--line)}
+.steps input{width:20px;height:20px;margin-top:3px;accent-color:var(--hot);flex:none}
+.steps .done span{color:var(--soft);text-decoration:line-through}
+.box ul:not(.steps){margin:0 0 4px;padding-left:20px}.box li{margin:3px 0}
+.box a{color:var(--b4);font-weight:500}
 footer{color:var(--soft);font-size:14px}
 </style>
 </head>
@@ -62,11 +74,17 @@ footer{color:var(--soft);font-size:14px}
 <header class="band"><div class="wrap top">
   <div>
     <h1>Consonants mind map</h1>
-    <p class="meta">Tap any bubble for a short explanation. &nbsp;<a href="./">&larr; Back to the exam map</a></p>
+    <p class="meta">Tap any bubble for a short explanation. &nbsp;<a href="./">&larr; Back to the exam map</a> &nbsp;&middot;&nbsp; Chapter 1 of 12</p>
   </div>
   <div class="stat" aria-live="polite"><b id="prog"></b><span>bubbles you know</span><i><em id="bar"></em></i></div>
 </div></header>
 
+<section class="band" style="padding-bottom:0"><div class="wrap strip">
+  <div class="box"><h2>To-do for this chapter</h2><p class="sub" id="todoSub"></p><ul class="steps" id="todo"></ul></div>
+  <div class="box"><h3 style="margin-top:0">What the exam asks</h3><ul><li>Describe a sound: [b] = voiced bilabial stop</li><li>Find the sound from its description</li><li>Say what is different between two sounds</li></ul>
+    <h3>Traps</h3><ul><li>ق [q] is uvular, not velar; ك [k] is velar</li><li>Nasals, liquids and glides are always voiced</li><li>[m] is a nasal, not a stop</li><li>Books use other names: stop = plosive, dental = interdental</li></ul>
+    <h3>Watch</h3><ul><li><a href="https://www.youtube.com/watch?v=0ejxn8OWe-k" target="_blank" rel="noopener">TrevTutor: Consonants</a></li></ul></div>
+</div></section>
 <section class="band"><main class="wrap">
   <div class="map" id="mapWrap"><svg id="map" role="img" aria-label="Mind map of English consonants with seven branches"></svg></div>
   <aside class="panel" id="panel" aria-live="polite"></aside>
@@ -231,6 +249,20 @@ document.getElementById('map').addEventListener('keydown', e => {
   const t = e.target.closest('[data-id]');
   if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(t.dataset.id, true); }
 });
+const TKEY = 'lingmap.v1', STEPS = ['Voicing: the buzz test, hand on your throat','Place: lips to glottis (the Step 1 video)','Manner: stop, fricative, affricate, nasal, liquid, glide','Manner Round 1: 5 quick questions in the chat','Full description, voicing + place + manner (Exercise A)','The extras: [w] labio-velar, [q] uvular, [h] glottal','Tap through the mind map below and tick what you know','Do the 34 practice questions on paper (PDF, pages 12 and 13)'];
+let td; try { td = JSON.parse(localStorage.getItem(TKEY)) || {'c1:0':1,'c1:1':1}; } catch { td = {'c1:0':1,'c1:1':1}; }
+function drawTodo() {
+  const d = STEPS.filter((_, i) => td['c1:' + i]).length;
+  document.getElementById('todoSub').textContent = d + ' of ' + STEPS.length + ' steps done. Shared with the exam map.';
+  document.getElementById('todo').innerHTML = STEPS.map((s, i) => `<li><label class="${td['c1:' + i] ? 'done' : ''}"><input type="checkbox" data-t="${i}" ${td['c1:' + i] ? 'checked' : ''}><span>${esc(s)}</span></label></li>`).join('');
+}
+document.getElementById('todo').addEventListener('change', e => {
+  const i = e.target.dataset.t; if (i === undefined) return;
+  if (e.target.checked) td['c1:' + i] = 1; else delete td['c1:' + i];
+  try { localStorage.setItem(TKEY, JSON.stringify(td)); } catch {}
+  drawTodo();
+});
+drawTodo();
 let backup = null;
 document.getElementById('resetBtn').addEventListener('click', () => {
   const m = document.getElementById('resetMsg'), b = document.getElementById('resetBtn');

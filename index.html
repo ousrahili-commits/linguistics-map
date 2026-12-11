@@ -61,6 +61,7 @@ a{color:var(--p1);font-weight:500}
 .order button{min-height:36px;padding:0 12px;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .order button.on{background:var(--ink);color:var(--bg)}
 .order button.ok{border-color:transparent;background:color-mix(in srgb,var(--p2) 22%,transparent)}
+a.cta{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 14px;border-radius:12px;background:#c8371c;color:#fff!important;font-weight:600;text-decoration:none;margin:12px 0}
 footer{color:var(--soft);font-size:14px}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -104,7 +105,7 @@ const PARTS = [
  {id:'ex', name:'Exam', col:'--p6'},
 ];
 const CH = [
- {p:'ph', t:'Consonants', day:'Today, 11 Dec', steps:['Voicing: the buzz test, hand on your throat','Place: lips to glottis (the Step 1 video)','Manner: stop, fricative, affricate, nasal, liquid, glide','Manner Round 1: 5 quick questions in the chat','Full description, voicing + place + manner (Exercise A)','The extras: [w] labio-velar, [q] uvular, [h] glottal'],
+ {p:'ph', t:'Consonants', day:'Today, 11 Dec', steps:['Voicing: the buzz test, hand on your throat','Place: lips to glottis (the Step 1 video)','Manner: stop, fricative, affricate, nasal, liquid, glide','Manner Round 1: 5 quick questions in the chat','Full description, voicing + place + manner (Exercise A)','The extras: [w] labio-velar, [q] uvular, [h] glottal','Tap through the Consonants mind map and tick what you know','Do the 34 practice questions on paper (PDF, pages 12 and 13)'],
   asks:['Describe a sound: [b] = voiced bilabial stop','Find the sound from its description','Say what is different between two sounds'],
   traps:['ق [q] is uvular, not velar; ك [k] is velar','Nasals, liquids and glides are always voiced','[m] is a nasal, not a stop: the air leaves through the nose','Books use different names: stop = plosive, dental = interdental, post-alveolar = palatal'],
   links:[['Consonants mind map (tap to explore)','consonants.html'],['TrevTutor: Consonants','https://www.youtube.com/watch?v=0ejxn8OWe-k']]},
@@ -170,7 +171,7 @@ function now(){
 }
 function order(){
   const n=nowStep();
-  document.getElementById('order').innerHTML=CH.map(c=>`<button data-c="${c.id}" class="${c.id===sel?'on':''} ${chDone(c)?'ok':''}" aria-pressed="${c.id===sel}">${c.n} · ${esc(c.t)}${n&&n[0]===c?' ●':''}</button>`).join('');
+  document.getElementById('order').innerHTML=CH.map(c=>`<button data-c="${c.id}" class="${c.id===sel?'on':''} ${chDone(c)?'ok':''}" aria-pressed="${c.id===sel}">${c.n} · ${esc(c.t)}${c.id==='c1'?' ↗':''}${n&&n[0]===c?' ●':''}</button>`).join('');
 }
 function wrapText(s,max){const w=s.split(' '),out=[''];w.forEach(x=>{const l=out[out.length-1];if((l+' '+x).trim().length>max&&l)out.push(x);else out[out.length-1]=(l+' '+x).trim()});return out.slice(0,3)}
 function map(){
@@ -200,7 +201,7 @@ function panel(){
   const c=CH.find(x=>x.id===sel),p=PARTS.find(x=>x.id===c.p),n=nowStep();
   const list=xs=>xs.length?`<ul>${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
   document.getElementById('panel').innerHTML=`<span class="tag" style="background:${col(c.p)};color:var(--bg)">${p.name}</span>
-    <h2>${c.n} · ${esc(c.t)}</h2><p class="day">${esc(c.day)} · ${c.steps.filter((_,i)=>isDone(c,i)).length} of ${c.steps.length} steps done</p>
+    <h2>${c.n} · ${esc(c.t)}</h2><p class="day">${esc(c.day)} · ${c.steps.filter((_,i)=>isDone(c,i)).length} of ${c.steps.length} steps done</p>${c.id==='c1'?'<a class="cta" href="consonants.html">Open the Consonants mind map, to-do list and course content &rarr;</a>':''}
     <h3>What to cover, in order</h3>
     <ul class="steps">${c.steps.map((s,i)=>`<li><label class="${isDone(c,i)?'done':''} ${n&&n[0]===c&&n[1]===i?'cur':''}"><input type="checkbox" id="${c.id}-s${i}" data-k="${c.id}:${i}" ${isDone(c,i)?'checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ul>
     <h3>What the exam asks</h3>${list(c.asks)}
@@ -208,7 +209,7 @@ function panel(){
     ${c.links.length?`<h3>Watch or read</h3><ul>${c.links.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`:''}`;
 }
 function all(){bars();now();order();map();panel()}
-const pick=id=>{if(id){sel=id;all();document.getElementById('panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}};
+const pick=id=>{if(id==='c1'){location.href='consonants.html';return}if(id){sel=id;all();document.getElementById('panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(t)pick(t.dataset.c)});
 document.getElementById('map').addEventListener('keydown',e=>{const t=e.target.closest('[data-c]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(t.dataset.c)}});
 document.getElementById('panel').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];save();all()});
