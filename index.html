@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linguistics exam map</title>
+<meta name="claude:search" content="An interactive mind map of an Introduction to Linguistics course, from phonetics and phonology to morphology, syntax and the mock exam, in study order. Click a chapter to see what to cover, what the exam asks and the common traps, tick off steps, and follow the Do this now card. Bold ultramarine header with a radial map of coloured branches. Also called a revision map, study roadmap or syllabus mind map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1024);--ink:light-dark(#14162b,#eceefe);--soft:light-dark(#5b5f7a,#a9add0);--line:light-dark(#e3e5f0,#262a4d);--card:light-dark(#f4f5fb,#171a36);--band:light-dark(#1f33c4,#141d86);--hot:#ff5a3c;
+--p1:light-dark(#1f33c4,#7d8cff);--p2:light-dark(#0b7a75,#3cc7bf);--p3:light-dark(#b8326b,#f06fa6);--p4:light-dark(#c4420b,#ff8a4c);--p5:light-dark(#6d43d9,#a98bff);--p6:light-dark(#14162b,#eceefe)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:700}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px}
+h3{font-size:15px;margin:18px 0 6px;color:var(--soft);font-weight:600}
+.meta{margin:0;opacity:.85}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
+.now{background:#fff;color:#14162b;border-radius:18px;padding:20px 22px}
+.now small{display:block;color:#c43a1f;font-weight:600;font-size:14px}
+.now b{display:block;font-size:22px;line-height:1.2;margin:4px 0 2px}
+.now span{color:#5b5f7a;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:12px;border:0;cursor:pointer}
+button:focus-visible,[role=button]:focus-visible,label:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+.go{background:#c8371c;color:#fff;font-weight:600}
+.ghost{background:#e9ebf8;color:#14162b}
+.bars{display:grid;gap:8px;margin-top:22px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i em{display:block;height:100%;background:#fff;border-radius:9px}
+.bar span:last-child{text-align:right}
+main{display:grid;gap:28px}
+.map{overflow-x:auto}
+svg{display:block;width:100%;max-width:1100px;margin:0 auto;min-width:600px;height:auto}
+svg text{font-family:Lexend,system-ui,sans-serif;fill:var(--ink)}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node:focus-visible circle{stroke:var(--hot);stroke-width:4}
+.sel circle.c{stroke:var(--hot);stroke-width:4}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:p 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes p{50%{opacity:.25;transform:scale(1.25)}}}
+.panel{background:var(--card);border-radius:18px;padding:22px;max-width:820px;width:100%;margin:0 auto}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;color:#fff;margin-bottom:8px}
+.day{color:var(--soft);font-size:14px;margin:0}
+ul{margin:0;padding-left:20px}li{margin:3px 0}
+.steps{list-style:none;padding:0}
+.steps label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;cursor:pointer}
+.steps label:hover{background:var(--line)}
+.steps input{width:20px;height:20px;margin-top:3px;accent-color:var(--hot);flex:none}
+.steps .done span{color:var(--soft);text-decoration:line-through}
+.steps .cur{background:color-mix(in srgb,var(--hot) 14%,transparent)}
+a{color:var(--p1);font-weight:500}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.order button{min-height:36px;padding:0 12px;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.order button.on{background:var(--ink);color:var(--bg)}
+.order button.ok{border-color:transparent;background:color-mix(in srgb,var(--p2) 22%,transparent)}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Linguistics exam map</h1>
+    <p class="meta">Introduction to Linguistics · Prof. Atouf · exam 28 Dec · 1h30 · 4 parts of about 5 points</p>
+    <div class="bars" id="bars"></div>
+  </div>
+  <div class="now" aria-live="polite">
+    <small>Do this now</small>
+    <b id="nowStep"></b>
+    <span id="nowCh"></span>
+    <div class="row"><button class="go" id="doneBtn">Done, next step</button><button class="ghost" id="openBtn">Open this chapter</button></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>The whole module, in study order</h2>
+  <p class="day">Follow the numbers 1 to 12. Click any chapter to see what to cover.</p>
+  <div class="order" id="order"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><main class="wrap">
+  <div class="map" id="mapWrap"><svg id="map" viewBox="0 0 1000 680" role="img" aria-label="Mind map of the module: five parts and the exam, with twelve chapters"></svg></div>
+  <aside class="panel" id="panel"></aside>
+</main></section>
+
+<footer class="band"><div class="wrap">Your ticks are saved in this browser only. <button class="ghost" id="resetBtn" style="margin-left:8px">Clear my ticks</button> <span id="resetMsg"></span></div></footer>
+
+<script>
+{
+const PARTS = [
+ {id:'ph', name:'Phonetics', col:'--p1'},
+ {id:'pl', name:'Phonology', col:'--p2'},
+ {id:'mo', name:'Morphology', col:'--p3'},
+ {id:'sy', name:'Syntax', col:'--p4'},
+ {id:'in', name:'Introduction', col:'--p5'},
+ {id:'ex', name:'Exam', col:'--p6'},
+];
+const CH = [
+ {p:'ph', t:'Consonants', day:'Today, 11 Dec', steps:['Voicing: the buzz test, hand on your throat','Place: lips to glottis (the Step 1 video)','Manner: stop, fricative, affricate, nasal, liquid, glide','Manner Round 1: 5 quick questions in the chat','Full description, voicing + place + manner (Exercise A)','The extras: [w] labio-velar, [q] uvular, [h] glottal'],
+  asks:['Describe a sound: [b] = voiced bilabial stop','Find the sound from its description','Say what is different between two sounds'],
+  traps:['ق [q] is uvular, not velar; ك [k] is velar','Nasals, liquids and glides are always voiced','[m] is a nasal, not a stop: the air leaves through the nose','Books use different names: stop = plosive, dental = interdental, post-alveolar = palatal'],
+  links:[['TrevTutor: Consonants','https://www.youtube.com/watch?v=0ejxn8OWe-k']]},
+ {p:'ph', t:'Vowels', day:'Today, 11 Dec', steps:['Watch the TrevTutor vowels video','Learn the 4 labels: height, backness, rounding, length','Memorize the chart: iː ɪ e æ ə ɜː ʌ uː ʊ ɔː ɒ ɑː','Describe 6 vowels on paper','Monophthong vs diphthong (aɪ, eɪ, əʊ)'],
+  asks:['Describe [æ], [ʊ], [ɜː]: these three were on the mock'],
+  traps:['[æ] is front (cat), not back','[ɜː] is mid central (bird)','The rounded English vowels are back; ɑː is back but unrounded','Never mention voicing for a vowel'],
+  links:[['TrevTutor: Vowels','https://www.youtube.com/watch?v=rulmiO9_hLc']]},
+ {p:'ph', t:'Natural classes and features', day:'Today, 11 Dec', steps:['Families: obstruents, sonorants, liquids, glides, sibilants','The "two sets of three" method: voicing, then manner, then place','Name the class with the most exact name','Features: consonantal, sonorant, syllabic, continuant, strident, coronal','Change one feature: [s] + voiced = [z]'],
+  asks:['Divide six symbols into two sets of three and name each set','Name the class of a group'],
+  traps:['The name must fit all three: "fricatives" fails if one is [d]','[j] and [w] go with the vowels','Stops, affricates and nasals are [−continuant]'],links:[]},
+ {p:'pl', t:'Phonemes and allophones', day:'Today, 11 Dec', steps:['Phoneme /p/ = idea; allophone [pʰ] = real sound','Minimal pairs and minimal sets','Three distributions: contrastive, complementary, free variation','The full-answer template, with the reason'],
+  asks:['Same phoneme or two? Explain why'],
+  traps:['Look at sounds, not letters: knot and lot are a minimal pair','"Allophones" alone is half the points: add no minimal pair + each environment'],links:[]},
+ {p:'pl', t:'Solving data problems', day:'Today, 11 Dec', steps:['The 5 steps: minimal pair, lists, pattern, distribution, rule','Finnish [t]/[d]','German [x]/[ç]','Tamazight negative forms','English palatalization (hit you)'],
+  asks:['Find all the minimal pairs in foreign data','Decide one phoneme or two, with evidence from the data'],
+  traps:['Write the lists of environments: they carry points','Near-minimal pairs count as evidence','Keep the Inuktitut and Hindi data for the mock on 26 Dec'],links:[]},
+ {p:'pl', t:'Processes and rules', day:'Today, 11 Dec', steps:['Aspiration and assimilation (progressive, regressive)','Nasalization, palatalization, lengthening','Deletion, insertion, metathesis, dissimilation, neutralization','Write rules: A → B / C __ D, with Ø and #','Phonotactics and the syllable: onset, nucleus, coda'],
+  asks:['Name the process','Write the rule with symbols'],
+  traps:['The sound that changed decides the direction','One symbol less = deletion, one more = insertion','Write a class [−voice, stop], not a list p, t, k'],links:[]},
+ {p:'mo', t:'Morphemes, inflection, derivation', day:'Tomorrow, 12 Dec', steps:['Morpheme; free vs bound; root, base, affix','Cut 10 words into morphemes and name each one','The 8 English inflections','Derivation changes the word, often its class; order: derivation then inflection','Inflection categories: person, number, gender, case, tense, aspect, mood'],
+  asks:['Cut words into morphemes and name each one','Inflection or derivation?'],
+  traps:['taller (inflection) vs teacher (derivation)','A morpheme is not a syllable: banana has one morpheme'],links:[]},
+ {p:'mo', t:'Allomorphs, word formation, word trees', day:'Tomorrow, 12 Dec', steps:['Past tense: [-ɪd], [-t], [-d] and when each appears','Plural: [ɪz], [s], [z]','Underlying form /-d/ and why','Word formation: clipping, blending, backformation, conversion, compounding, acronyms','Ablaut, suppletion, reduplication','Word trees: the two structures of unlockable'],
+  asks:['Allomorphs of the past tense, their environments and the underlying form','Name the word formation process of each word'],
+  traps:['hated takes [-ɪd], not [-t]: insertion applies first','Clipping cuts one word; blending joins two; backformation removes a fake affix'],links:[]},
+ {p:'sy', t:'Grammaticality, constituents, categories', day:'Tomorrow, 12 Dec', steps:['Mark G, * or ! and say why','Grammar does not depend on meaning, truth or real words','Lexical vs structural ambiguity','Constituent tests: stand alone, replace, move','Categories: lexical, phrasal, functional (Det, T)','The NP test: Who saw ___?'],
+  asks:['Grammatical, ungrammatical or odd?','Is it a constituent? Which category?','Two meanings of an ambiguous sentence'],
+  traps:['* breaks a rule; ! is grammatical but odd','looked up the word: "up the word" is not a constituent'],links:[]},
+ {p:'sy', t:'Heads, X-bar, trees', day:'Tomorrow, 12 Dec', steps:['Head, complement, specifier, adjunct','The X-bar shape: XP, X′, X','The sentence as TP: subject, T, VP','Phrase structure rules','Draw 6 trees and their labelled brackets','Two trees for one ambiguous sentence'],
+  asks:['Draw a tree diagram for a phrase and for a sentence'],
+  traps:['A phrase is not a sentence: "that interesting book on the shelf" starts with NP','Only one word goes under T: the modal','A pronoun is a whole NP by itself'],links:[]},
+ {p:'in', t:'Signs, design features, history', day:'Tomorrow, 12 Dec', steps:['Linguistics is descriptive, not prescriptive','Sign = form + meaning; icon, symbol, index','The 6 design features','Saussure 1857–1913, Cours 1916; Chomsky 1957','Formal vs functional linguistics'],
+  asks:['Name the design feature in an example','Icon or symbol?','Key names and dates'],
+  traps:['Arbitrary means fixed by the community, not "any word for any meaning"'],links:[]},
+ {p:'ex', t:'Mock exam, then the exam', day:'26 to 28 Dec', steps:['26 Dec: the full mock paper, 1h30, alone','26 Dec: correct it and note every lost point','27 Dec: redo only what you lost','28 Dec: exam day, light review only'],
+  asks:['4 parts of about 5 points: phonetics, phonology, morphology, syntax'],
+  traps:['More than half wrong in an exercise scores 0: accuracy beats guessing','Always justify'],links:[['ONEnglish lessons','https://engstudies.onenglish.ma']]},
+];
+CH.forEach((c,i)=>{c.n=i+1;c.id='c'+(i+1)});
+const KEY='lingmap.v1';
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY))||{'c1:0':1,'c1:1':1}}catch{done={'c1:0':1,'c1:1':1}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch{}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=p=>`var(${PARTS.find(x=>x.id===p).col})`;
+const isDone=(c,i)=>!!done[c.id+':'+i];
+const chDone=c=>c.steps.every((_,i)=>isDone(c,i));
+const nowStep=()=>{for(const c of CH)for(let i=0;i<c.steps.length;i++)if(!isDone(c,i))return [c,i];return null};
+let sel=CH[0].id;
+{const n=nowStep();if(n)sel=n[0].id}
+
+function bars(){
+  const rows=PARTS.map(p=>{const cs=CH.filter(c=>c.p===p.id),all=cs.reduce((a,c)=>a+c.steps.length,0),d=cs.reduce((a,c)=>a+c.steps.filter((_,i)=>isDone(c,i)).length,0),pc=Math.round(d/all*100);
+    return `<div class="bar"><span>${p.name}</span><i><em style="width:${pc}%"></em></i><span>${pc}%</span></div>`});
+  document.getElementById('bars').innerHTML=rows.join('');
+}
+function now(){
+  const n=nowStep();
+  document.getElementById('nowStep').textContent=n?n[0].steps[n[1]]:'Everything is ticked. Good luck on the 28th!';
+  document.getElementById('nowCh').textContent=n?`Chapter ${n[0].n} · ${n[0].t} · ${n[0].day}`:'';
+  document.getElementById('doneBtn').hidden=!n;
+  document.getElementById('openBtn').hidden=!n;
+}
+function order(){
+  const n=nowStep();
+  document.getElementById('order').innerHTML=CH.map(c=>`<button data-c="${c.id}" class="${c.id===sel?'on':''} ${chDone(c)?'ok':''}" aria-pressed="${c.id===sel}">${c.n} · ${esc(c.t)}${n&&n[0]===c?' ●':''}</button>`).join('');
+}
+function wrapText(s,max){const w=s.split(' '),out=[''];w.forEach(x=>{const l=out[out.length-1];if((l+' '+x).trim().length>max&&l)out.push(x);else out[out.length-1]=(l+' '+x).trim()});return out.slice(0,3)}
+function map(){
+  const cx=500,cy=340,n=nowStep(),out=[];
+  const segs=PARTS.map(p=>CH.filter(c=>c.p===p.id).length),total=segs.reduce((a,b)=>a+b,0);
+  let acc=0;
+  PARTS.forEach((p,pi)=>{
+    const cs=CH.filter(c=>c.p===p.id),span=segs[pi]/total*360,mid=-90+acc+span/2;acc+=span;
+    const rad=a=>a*Math.PI/180,px=cx+Math.cos(rad(mid))*190,py=cy+Math.sin(rad(mid))*150;
+    out.push(`<path d="M${cx} ${cy} Q${(cx+px)/2} ${cy} ${px} ${py}" fill="none" stroke="${col(p.id)}" stroke-width="5" stroke-linecap="round" opacity=".55"/>`);
+    cs.forEach((c,ci)=>{
+      const a=mid+(cs.length>1?(ci-(cs.length-1)/2)*Math.min(26,span/cs.length):0),x=cx+Math.cos(rad(a))*330,y=cy+Math.sin(rad(a))*265;
+      const right=Math.cos(rad(a))>=0,lines=wrapText(c.t,15),ok=chDone(c),isNow=n&&n[0]===c;
+      out.push(`<path d="M${px} ${py} L${x} ${y}" stroke="${col(p.id)}" stroke-width="2.5" opacity=".45" fill="none"/>`);
+      out.push(`<g class="node ${c.id===sel?'sel':''}" role="button" tabindex="0" data-c="${c.id}" aria-label="Chapter ${c.n}: ${esc(c.t)}${ok?', done':''}">
+        ${isNow?`<circle class="pulse" cx="${x}" cy="${y}" r="32" fill="var(--hot)" opacity=".5"/>`:''}
+        <circle class="c" cx="${x}" cy="${y}" r="25" fill="${ok?col(p.id):'var(--bg)'}" stroke="${col(p.id)}" stroke-width="3"/>
+        <text x="${x}" y="${y+6}" text-anchor="middle" font-size="21" font-weight="700" style="fill:${ok?'var(--bg)':col(p.id)}">${ok?'✓':c.n}</text>
+        <text x="${x+(right?34:-34)}" y="${y-(lines.length-1)*11+6}" text-anchor="${right?'start':'end'}" font-size="19" font-weight="500">${lines.map((l,i)=>`<tspan x="${x+(right?34:-34)}" dy="${i?22:0}">${esc(l)}</tspan>`).join('')}</text></g>`);
+    });
+    out.push(`<g class="node" role="button" tabindex="0" data-c="${cs[0].id}" aria-label="${p.name}: open its first chapter"><rect x="${px-75}" y="${py-22}" width="150" height="44" rx="22" fill="${col(p.id)}"/><text x="${px}" y="${py+6}" text-anchor="middle" font-size="19" font-weight="600" style="fill:var(--bg)">${p.name}</text></g>`);
+  });
+  out.push(`<circle cx="${cx}" cy="${cy}" r="70" fill="var(--band)"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="17" font-weight="700" style="fill:#fff">Intro to</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="17" font-weight="700" style="fill:#fff">Linguistics</text>`);
+  document.getElementById('map').innerHTML=out.join('');
+}
+function panel(){
+  const c=CH.find(x=>x.id===sel),p=PARTS.find(x=>x.id===c.p),n=nowStep();
+  const list=xs=>xs.length?`<ul>${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  document.getElementById('panel').innerHTML=`<span class="tag" style="background:${col(c.p)};color:var(--bg)">${p.name}</span>
+    <h2>${c.n} · ${esc(c.t)}</h2><p class="day">${esc(c.day)} · ${c.steps.filter((_,i)=>isDone(c,i)).length} of ${c.steps.length} steps done</p>
+    <h3>What to cover, in order</h3>
+    <ul class="steps">${c.steps.map((s,i)=>`<li><label class="${isDone(c,i)?'done':''} ${n&&n[0]===c&&n[1]===i?'cur':''}"><input type="checkbox" id="${c.id}-s${i}" data-k="${c.id}:${i}" ${isDone(c,i)?'checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ul>
+    <h3>What the exam asks</h3>${list(c.asks)}
+    <h3>Traps</h3>${list(c.traps)}
+    ${c.links.length?`<h3>Watch or read</h3><ul>${c.links.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`:''}`;
+}
+function all(){bars();now();order();map();panel()}
+const pick=id=>{if(id){sel=id;all();document.getElementById('panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(t)pick(t.dataset.c)});
+document.getElementById('map').addEventListener('keydown',e=>{const t=e.target.closest('[data-c]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(t.dataset.c)}});
+document.getElementById('panel').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];save();all()});
+document.getElementById('doneBtn').addEventListener('click',()=>{const n=nowStep();if(!n)return;done[n[0].id+':'+n[1]]=1;save();const m=nowStep();if(m)sel=m[0].id;all()});
+document.getElementById('openBtn').addEventListener('click',()=>{const n=nowStep();if(n)pick(n[0].id)});
+let backup=null;
+document.getElementById('resetBtn').addEventListener('click',()=>{const m=document.getElementById('resetMsg');
+  if(backup){done=backup;backup=null;save();all();m.textContent='Ticks restored.';document.getElementById('resetBtn').textContent='Clear my ticks';return}
+  backup=done;done={};save();all();m.textContent='All ticks cleared.';document.getElementById('resetBtn').textContent='Undo'});
+all();
+}
+</script>
+</body>
+</html>
