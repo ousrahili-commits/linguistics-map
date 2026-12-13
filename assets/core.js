@@ -70,3 +70,13 @@ export const toBrackets = t => typeof t === 'string' ? t : `[${t.label} ${t.chil
 
 const INFLECTIONS = ['-s (plural)', "-'s", '-s (3rd person)', '-ed', '-ing', '-en', '-er (comparative)', '-est'];
 export const classifyAffix = a => INFLECTIONS.includes(a) ? 'inflectional' : 'derivational';
+
+/* Search over lessons (built at build time, queried in the browser). */
+const plain = s => String(s ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+export const buildSearchIndex = lessons => lessons.map(l => ({ id: l.id, num: l.num, title: l.title, text: plain([l.title, l.idea, l.trap, l.exam?.q, l.exam?.a, ...l.sections.map(s => `${s.h} ${s.html}`)].join(' ')).toLowerCase() }));
+export function search(index, query) {
+  const words = String(query).toLowerCase().split(/\s+/).filter(w => w.length > 1);
+  if (!words.length) return [];
+  return index.map(e => ({ e, n: words.filter(w => e.text.includes(w)).length, t: words.some(w => e.title.toLowerCase().includes(w)) }))
+    .filter(r => r.n === words.length).sort((a, b) => b.t - a.t).map(r => r.e).slice(0, 12);
+}

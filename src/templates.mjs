@@ -183,3 +183,40 @@ ${extra}
 </main>`;
   return page({ title: 'Exam room · Linguistics S3', body, depth: 1, part: 0 });
 }
+
+const subPage = (title, kicker, big, lead, inner) => page({ title: `${title} · Exam room · Linguistics S3`, depth: 1, part: 0, body: `
+<main class="lesson">
+<section class="lhero zellige"><div class="wrap">
+<div class="crumbs k"><a href="index.html">← Exam room</a><span>${kicker}</span></div>
+<div class="lnum"><div class="bignum" aria-hidden="true" style="color:var(--gold)">${big}</div></div>
+<h1 class="title">${title}</h1>
+<p class="lidea">${lead}</p>
+</div></section>
+<div class="wrap">${inner}</div>
+</main>` });
+
+export function renderTraps(lessons) {
+  const inner = `<section class="block">${lessons.map(l => `<div class="trap reveal" style="margin:12px 0"><span class="k">${esc(l.num)} · ${esc(l.title)}</span><p>${l.trap}</p><p style="margin-top:8px"><a href="../lessons/${l.id}.html">Open the lesson →</a></p></div>`).join('')}</section>`;
+  return subPage('Every trap', 'Read before the exam', '!', 'One page with every trap from every lesson. Read it the night before.', inner);
+}
+
+export function renderModels(lessons, parts) {
+  const inner = parts.map(p => `<section class="block"><div class="shead"><span class="sn" style="color:var(--gold-ink)">Part ${p.n}</span><h2>${esc(p.title)}</h2></div>${p.lessons.filter(id => lessons[id]).map(id => { const l = lessons[id]; return `<div class="exam reveal" style="margin:12px 0"><span class="k">${esc(l.num)} · ${esc(l.title)}</span><p class="q">${l.exam.q}</p><p class="a">${l.exam.a}</p></div>`; }).join('')}</section>`).join('');
+  return subPage('Model answers', 'Question by question', '✓', 'A model answer for every type of question, part by part. Notice how each one gives the reason.', inner);
+}
+
+export function renderMock(sections) {
+  const inner = `
+<div class="key" style="margin-top:24px"><span class="k">How to use it</span>Close your notes. Press start: you have <b>1h30</b>, like the real exam. Answer on paper, then open each key and mark yourself. Remember: more than half wrong in an exercise = 0.</div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0"><button type="button" class="btn" data-timer="90">Start the 1h30 timer</button><span class="k" data-clock style="font-size:22px;letter-spacing:.04em;color:var(--text)">90:00</span></div>
+${sections.map((s, i) => `<section class="mock-part block"><div class="shead"><span class="sn" style="color:var(--gold-ink)">Part ${i + 1} · about 5 pts</span><h2>${esc(s.part)}</h2></div>
+${s.items.map((it, j) => `<div class="card" style="margin:12px 0"><h4>${i + 1}.${j + 1} ${it.q}</h4>${it.data ? `<div style="margin-top:8px">${it.data}</div>` : ''}<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800;color:var(--gold-ink)">Show the key</summary><div style="margin-top:8px">${it.key}</div></details></div>`).join('')}
+</section>`).join('')}`;
+  return subPage('Mock exam', '1h30 · 4 parts', '90<small>′</small>', 'A full practice exam in the format of the real one, with a key for every question.', inner);
+}
+
+export function renderGlossary(terms) {
+  const inner = `<section class="block"><input type="search" placeholder="Filter the glossary…" data-filter=".gl-item" style="width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);font:16px var(--sans);background:var(--card)">
+<div style="display:grid;gap:8px;margin-top:14px">${terms.map(([t, d, id]) => `<div class="card gl-item"><h4>${t}</h4><p>${d}${id ? ` <a href="../lessons/${id}.html">${id.replace('-', '.')} →</a>` : ''}</p></div>`).join('')}</div></section>`;
+  return subPage('Glossary', `${terms.length} terms`, 'A<small>–Z</small>', 'Every key term of the module in one line, with the lesson where it is explained.', inner);
+}

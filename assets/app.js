@@ -1,4 +1,4 @@
-import { createStore, gradeQuiz } from './core.js';
+import { createStore, gradeQuiz, search } from './core.js';
 
 let storage = null;
 try { storage = window.localStorage; } catch { storage = null; }
@@ -149,4 +149,41 @@ if (widgets.length) {
     widgets.forEach(el => wo.observe(el));
   } else widgets.forEach(load);
   setTimeout(() => widgets.forEach(load), 2500);
+}
+
+/* Mock exam timer. */
+const tb = $('[data-timer]');
+if (tb) {
+  const clock = $('[data-clock]');
+  let end = 0, iv = 0;
+  tb.addEventListener('click', () => {
+    if (iv) { clearInterval(iv); iv = 0; tb.textContent = 'Restart the 1h30 timer'; return; }
+    end = Date.now() + Number(tb.dataset.timer) * 60000; tb.textContent = 'Stop the timer';
+    const tick = () => {
+      const s = Math.max(0, Math.round((end - Date.now()) / 1000));
+      clock.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      if (!s) { clearInterval(iv); iv = 0; clock.textContent = 'Time is up. Mark your paper with the keys.'; }
+    };
+    tick(); iv = setInterval(tick, 1000);
+  });
+}
+
+/* Glossary filter. */
+for (const f of $$('[data-filter]')) f.addEventListener('input', () => {
+  const v = f.value.trim().toLowerCase();
+  $$(f.dataset.filter).forEach(it => { it.hidden = Boolean(v) && !it.textContent.toLowerCase().includes(v); });
+});
+
+/* Search every lesson. */
+const sbox = $('[data-search]');
+if (sbox) {
+  let idx = null;
+  const out = $('[data-results]');
+  sbox.addEventListener('input', async () => {
+    if (!idx) idx = await fetch(`${root}assets/search.json`).then(r => r.json()).catch(() => []);
+    const res = search(idx, sbox.value);
+    out.innerHTML = sbox.value.trim().length < 2 ? '' : res.length
+      ? res.map(r => `<a class="card" style="text-decoration:none;display:block" href="${root}lessons/${r.id}.html"><span class="tag">Lesson ${r.num}</span><h4>${r.title}</h4></a>`).join('')
+      : '<p style="color:var(--muted)">Nothing found. Try another word.</p>';
+  });
 }
