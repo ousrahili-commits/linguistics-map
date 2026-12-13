@@ -3,18 +3,18 @@ import { consonants, describe } from '../ipa-data.js';
 const css = `
 .cc-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -6px;padding:0 6px 6px}
 .cc{border-collapse:separate;border-spacing:4px;min-width:640px;background:none;font-size:13px}
-.cc th{background:none;color:#c9ceff;font:700 11px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:4px;text-align:center;border:0}
+.cc th{background:none;color:#b9b6d3;font:700 11px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:4px;text-align:center;border:0}
 .cc th[scope=row]{text-align:right;white-space:nowrap}
 .cc td{padding:0;border:0;background:rgba(255,255,255,.05);border-radius:10px;text-align:center;min-width:64px;white-space:nowrap}
-.cc button{all:unset;cursor:pointer;font:20px/1 var(--serif);color:#fff;padding:9px 6px;border-radius:9px;min-width:22px;display:inline-block}
+.cc button{all:unset;cursor:pointer;font:20px/1 var(--ipa);color:#fff;padding:9px 6px;border-radius:9px;min-width:22px;display:inline-block}
 .cc button:hover,.cc button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 .cc button:focus-visible{outline:2px solid var(--gold)}
 .cc button.ar{color:#ffd88a}
 .cc-card{margin-top:14px;background:var(--paper);color:var(--ink);border-radius:14px;padding:14px 16px;min-height:74px}
-.cc-card .s{font:34px/1 var(--serif);color:var(--blue);float:left;margin-right:14px}
+.cc-card .s{font:34px/1 var(--ipa);color:var(--blue);float:left;margin-right:14px}
 .cc-card b{display:block;font-size:17px}
 .cc-card span{color:var(--muted);font-size:15px}
-.cc-legend{margin-top:8px;font-size:13px;color:#c9ceff;text-align:center}`;
+.cc-legend{margin-top:8px;font-size:13px;color:#b9b6d3;text-align:center}`;
 
 const cols = ['bilabial', 'labiodental', 'interdental', 'alveolar', 'post-alveolar', 'palatal', 'velar', 'uvular', 'pharyngeal', 'glottal'];
 const rows = [['stop', false, 'Stop (oral)'], ['stop', true, 'Stop (nasal)'], ['fricative', false, 'Fricative'], ['affricate', false, 'Affricate'], ['liquid', false, 'Liquid'], ['glide', false, 'Glide']];

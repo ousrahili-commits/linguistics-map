@@ -4,7 +4,7 @@ const css = `
 .vc svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto}
 .vc .v{cursor:pointer}
 .vc .v circle{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.35);transition:fill .2s}
-.vc .v text{fill:#fff;font:22px var(--serif);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.vc .v text{fill:#fff;font:22px var(--ipa);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .vc .v.on circle,.vc .v:hover circle{fill:var(--gold);stroke:var(--gold)}
 .vc .v.on text,.vc .v:hover text{fill:var(--ink)}
 .vc .lab{fill:#c9ceff;font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase}
@@ -14,7 +14,7 @@ const css = `
 .vc .glide{stroke:var(--gold);stroke-width:3;fill:none;marker-end:url(#vc-arrow);stroke-dasharray:240;stroke-dashoffset:240;animation:vcdraw .9s forwards}
 @keyframes vcdraw{to{stroke-dashoffset:0}}
 .vc-card{margin-top:12px;background:var(--paper);color:var(--ink);border-radius:14px;padding:14px 16px;min-height:70px}
-.vc-card .s{font:34px/1 var(--serif);color:var(--blue);float:left;margin-right:14px}
+.vc-card .s{font:34px/1 var(--ipa);color:var(--blue);float:left;margin-right:14px}
 .vc-card b{display:block;font-size:17px}.vc-card span{color:var(--muted);font-size:15px}`;
 
 // Position on a trapezoid chart: x by backness, y by height (with small offsets so symbols don't collide).
