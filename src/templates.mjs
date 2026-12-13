@@ -2,27 +2,33 @@
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ar = s => s ? `<bdi dir="rtl" lang="ar">${esc(s)}</bdi>` : '';
 const numHtml = num => { const [a, b] = String(num).split('.'); return b ? `${esc(a)}<small>.${esc(b)}</small>` : esc(a); };
+const strip = s => String(s ?? '').replace(/<[^>]+>/g, '');
 
-export function page({ title, body, depth = 0, desc = '' }) {
+const FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Gentium+Book+Plus:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..600&family=Tajawal:wght@400;500;700&display=swap';
+
+export function page({ title, body, depth = 0, desc = '', dark = false, part = null }) {
   const up = depth ? '../'.repeat(depth) : '';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1f2fae">
+<meta name="theme-color" content="#0e0d1f">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc || 'Learn Introduction to Linguistics (S3) from zero: phonetics, phonology, morphology and syntax, with interactive lessons and exam practice.')}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="${up}assets/site.css">
 <script type="module" src="${up}assets/app.js"></script>
 </head>
-<body data-root="${up}">
-<header class="bar"><div class="wrap">
-<a class="home" href="${up}index.html">✦ <b>Linguistics</b> · S3</a><span class="sp"></span>
-<a class="pill" href="${up}exam/index.html">Exam room</a>
+<body data-root="${up}"${dark ? ' class="dark"' : ''}${part !== null ? ` data-part="${part}"` : ''}>
+<div class="scrollbar" aria-hidden="true"></div>
+<header class="bar"><div class="wide">
+<a class="brand" href="${up}index.html"><i>L</i><span>Linguistics<small>S3 · El Jadida</small></span></a><span class="sp"></span>
+<a class="chip solid" href="${up}exam/index.html">Exam room</a>
 </div></header>
 ${body}
-<footer class="foot"><div class="wrap">Made for S3 English students · Chouaïb Doukkali University · Explanations written for revision, check your class notes too.</div></footer>
+<footer class="foot"><div class="wrap">Made for S3 English students, Chouaïb Doukkali University. Written for revision: always compare with your class notes.</div></footer>
 </body>
 </html>
 `;
@@ -31,49 +37,88 @@ ${body}
 export function videoSlot(id, title = 'Watch the video') {
   const url = `https://www.youtube.com/watch?v=${esc(id)}`;
   return `<div class="video reveal">
-<button type="button" data-yt="${esc(id)}" aria-label="Play video: ${esc(title)}"><span class="play" aria-hidden="true">▶</span><span><span class="vt">${esc(title)}</span><br><span class="vs">Video · plays here when you tap</span></span></button>
-<a class="alt" href="${url}" target="_blank" rel="noopener">Watch on YouTube instead</a>
+<button type="button" data-yt="${esc(id)}" aria-label="Play video: ${esc(title)}"><span class="play" aria-hidden="true">▶</span><span><span class="vt">${esc(title)}</span><br><span class="vs2">Video lesson · plays right here</span></span></button>
+<a class="alt" href="${url}" target="_blank" rel="noopener">Open on YouTube instead ↗</a>
+</div>`;
+}
+
+/* ---------- Home ---------- */
+function mindMap(parts, lessonsById) {
+  const C = 200, R = 122, rad = d => d * Math.PI / 180;
+  let d = 0.15;
+  const branches = parts.map((p, i) => {
+    const a = -90 + i * 72, px = C + R * Math.cos(rad(a)), py = C + R * Math.sin(rad(a));
+    const k = p.lessons.length, spread = Math.min(150, 19 * (k - 1));
+    const leaves = p.lessons.map((id, j) => {
+      const la = a - spread / 2 + (k > 1 ? j * spread / (k - 1) : 0);
+      const lx = px + 54 * Math.cos(rad(la)), ly = py + 54 * Math.sin(rad(la));
+      return `<line class="edge" x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" style="--len:80;--d:${(d + .9 + j * .05).toFixed(2)}s"/>`
+        + `<circle class="leaf pop" data-leaf="${id}" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5.5" style="--d:${(d + 1.1 + j * .05).toFixed(2)}s"><title>${esc(id.replace('-', '.'))} ${esc(lessonsById[id]?.title || '')}</title></circle>`;
+    }).join('');
+    const below = Math.sin(rad(a)) < 0.3;
+    const ty = below ? py + 46 : py - 38;
+    const mx = (C + px) / 2 + 18 * Math.cos(rad(a + 90)), my = (C + py) / 2 + 18 * Math.sin(rad(a + 90));
+    const g = `<g class="branch" data-part="${p.n}">
+<path class="edge" d="M${C} ${C} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}" style="--len:160;--d:${d.toFixed(2)}s"/>
+${leaves}
+<g class="pnode pop" data-p="${p.n}" tabindex="0" role="button" aria-label="Part ${p.n}: ${esc(p.title)}, ${k} lessons" style="--d:${(d + .55).toFixed(2)}s">
+<circle class="ring" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="27"/>
+<text x="${px.toFixed(1)}" y="${(py + 8).toFixed(1)}" text-anchor="middle" font-size="24" font-style="italic" font-family="Fraunces, Georgia, serif" fill="#fff">${p.n}</text>
+<text x="${px.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="#f3efe6">${esc(p.title)}</text>
+</g></g>`;
+    d += .18;
+    return g;
+  }).join('');
+  const lists = parts.map(p => `<template data-list="${p.n}"><h3>${p.n} · ${esc(p.title)}</h3><p>${esc(p.blurb)}</p><ol>${p.lessons.map(id => `<li><a href="lessons/${id}.html"><span class="n">${id.replace('-', '.')}</span><span>${esc(lessonsById[id]?.title || 'Coming soon')}</span><span class="ok" data-done="${id}" hidden>✓</span></a></li>`).join('')}</ol></template>`).join('');
+  return `<div class="mm mm-anim" data-mindmap>
+<svg viewBox="0 0 400 400" role="group" aria-label="Mind map of the module: tap a part to see its lessons">
+${branches}
+<g class="center pop" style="--d:0s"><circle cx="${C}" cy="${C}" r="50" fill="#f5b335"/><text x="${C}" y="${C - 2}" text-anchor="middle" font-size="19" font-style="italic" fill="#0e0d1f">Linguistics</text><text x="${C}" y="${C + 17}" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="1.5" fill="#0e0d1f" font-family="Plus Jakarta Sans, sans-serif">36 LESSONS</text></g>
+</svg>
+<div class="mm-panel" aria-live="polite"><h3>Tap a branch</h3><p>Each colour is one part of the module. Tap it to see its lessons. Dots fill up as you finish lessons.</p></div>
+${lists}
 </div>`;
 }
 
 export function renderHome(parts, lessonsById, { examDate = '2026-12-28' } = {}) {
   const total = parts.reduce((n, p) => n + p.lessons.length, 0);
-  const rows = parts.map(p => `
-<a class="part" href="#part-${p.n}" data-part="${p.n}">
-  <span class="badge" aria-hidden="true">${p.n}</span>
-  <span><h2>${esc(p.title)}</h2><p>${esc(p.blurb)} · ${p.lessons.length} lessons</p></span>
-  <span class="count" data-part-count="${p.n}">0/${p.lessons.length}</span>
-</a>`).join('');
-  const lists = parts.map(p => `
-<section class="block reveal" id="part-${p.n}">
-<span class="k" style="color:var(--gold-ink)">Part ${p.n}</span>
-<h2>${esc(p.title)}</h2>
-<ol class="lessonlist">${p.lessons.map(id => {
-    const l = lessonsById[id];
-    const n = id.replace('-', '.');
+  const cards = parts.map(p => `
+<article class="partcard reveal" id="part-${p.n}" data-part="${p.n}">
+<header><span class="pn" aria-hidden="true">${p.n}</span><div><span class="k" style="color:var(--muted)">Part ${p.n} · ${p.lessons.length} lessons</span><h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p></div>
+<span class="ring" data-ring="${p.n}" aria-label="progress"><span>0/${p.lessons.length}</span></span></header>
+<ol class="llist">${p.lessons.map(id => {
+    const l = lessonsById[id]; const n = id.replace('-', '.');
     return l
-      ? `<li><a href="lessons/${id}.html" data-lesson="${id}"><span class="n">${n}</span><span>${esc(l.title)}</span><span class="done-mark" data-done="${id}" hidden>✓</span></a></li>`
-      : `<li><a aria-disabled="true" style="opacity:.55"><span class="n">${n}</span><span>Coming soon</span></a></li>`;
+      ? `<li><a href="lessons/${id}.html" data-lesson="${id}"><span class="n">${n}</span><span class="t">${esc(l.title)}</span><span class="ok" data-ok="${id}" aria-hidden="true"></span></a></li>`
+      : `<li><a aria-disabled="true" style="opacity:.5"><span class="n">${n}</span><span class="t">Coming soon</span></a></li>`;
   }).join('')}</ol>
-</section>`).join('');
+</article>`).join('');
   const body = `
 <main>
-<section class="hero zellige"><div class="wrap">
-<span class="k" style="color:#c9ceff">Introduction to Linguistics · S3</span>
-<h1 style="margin-top:18px">Learn it once.<br><i>Pass it calm.</i></h1>
-<p>Every lesson of the module, from zero: phonetics, phonology, morphology and syntax. Short pages, things to tap, and exam practice.</p>
-<div class="meter" aria-hidden="true"><i data-total-meter></i></div>
-<div class="meta"><span data-total-text>0 of ${total} lessons done</span><span data-countdown="${examDate}">Exam · 28 December</span></div>
-</div></section>
-<div class="wrap">
-<nav class="parts" aria-label="Parts of the module">${rows}</nav>
-<a class="examcard" href="exam/index.html"><span><span class="k">Exam room</span><p>Exam format · model answers · every trap · timed mock</p></span><span aria-hidden="true">→</span></a>
-${lists}
+<section class="home-hero zellige"><div class="wide">
+<span class="k eyebrow">Introduction to Linguistics · Semester 3</span>
+<h1>Learn it once.<br><em>Pass it calm.</em></h1>
+<p class="lead">The whole module, from zero, in ${total} short lessons. Phonetics, phonology, morphology and syntax, explained simply, with things to tap and exam practice.</p>
+${mindMap(parts, lessonsById)}
+<div class="stats">
+<div class="stat"><b data-days>15</b><span>days to the exam</span></div>
+<div class="stat"><b data-done-count>0</b><span>of ${total} lessons done</span></div>
+<div class="stat"><b data-best>–</b><span>average quiz score</span></div>
 </div>
+<a class="continue" href="lessons/0-1.html" data-continue><span><small data-continue-label>Start here</small><span data-continue-title>0.1 · What language is</span></span><span aria-hidden="true">→</span></a>
+<span data-countdown="${examDate}" hidden></span>
+</div></section>
+<section class="module"><div class="wrap">
+<span class="k" style="color:var(--muted)">The module</span>
+<h2 class="sec">Every lesson, in order</h2>
+${cards}
+<a class="examcta" href="exam/index.html"><span class="k" style="color:var(--gold)">Exam room</span><h3>Ready for 28 December?</h3><p>The exam rules, model answers, every trap and a timed mock exam.</p><span class="go" aria-hidden="true">→</span></a>
+</div></section>
 </main>`;
-  return page({ title: 'Introduction to Linguistics · S3 study site', body });
+  return page({ title: 'Introduction to Linguistics · S3 study site', body, dark: true });
 }
 
+/* ---------- Lesson ---------- */
 export function renderLesson(l, { prev, next, partTitle, index, total }) {
   const quiz = l.quiz.map((q, i) => `
 <fieldset data-answer="${q.answer}">
@@ -81,59 +126,60 @@ export function renderLesson(l, { prev, next, partTitle, index, total }) {
 ${q.choices.map((c, j) => `<label><input type="radio" name="q${i}" value="${j}"><span>${c}</span></label>`).join('')}
 <p class="why" hidden>${q.why}</p>
 </fieldset>`).join('');
-  const sections = l.sections.map(s => `<section class="block reveal">${s.h ? `<h2>${esc(s.h)}</h2>` : ''}${s.html}</section>`).join('');
-  const stage = l.widget ? `<div class="stage zellige" data-widget="${esc(l.widget)}"${l.widgetData ? ` data-config='${esc(JSON.stringify(l.widgetData))}'` : ''}><span class="k">${esc(l.widgetLabel || 'Try it')}</span><noscript><p>This interactive part needs JavaScript.</p></noscript></div>` : '';
+  const sections = l.sections.map((s, i) => `<section class="block reveal" id="s${i + 1}">${s.h ? `<div class="shead"><span class="sn">${String(i + 1).padStart(2, '0')}</span><h2>${esc(s.h)}</h2></div>` : ''}${s.html}</section>`).join('');
+  const toc = l.sections.filter(s => s.h).length > 2 ? `<nav class="toc" aria-label="On this page">${l.sections.map((s, i) => s.h ? `<a href="#s${i + 1}"><b>${String(i + 1).padStart(2, '0')}</b>${esc(s.h)}</a>` : '').join('')}</nav>` : '';
+  const stage = l.widget ? `<div class="stage zellige reveal" data-widget="${esc(l.widget)}"${l.widgetData ? ` data-config='${esc(JSON.stringify(l.widgetData))}'` : ''}><span class="k">${esc(l.widgetLabel || 'Try it')}</span><noscript><p>This interactive part needs JavaScript.</p></noscript></div>` : '';
   const vid = l.video ? videoSlot(typeof l.video === 'string' ? l.video : l.video.id, l.video.title || 'Watch the video') : '';
   const body = `
-<main class="wrap lesson" data-lesson-id="${esc(l.id)}" data-part="${l.part}">
-<div class="lesson-top">
-<div class="crumb k"><a href="../index.html#part-${l.part}">← ${esc(partTitle)}</a><span>${index} / ${total}</span></div>
-<div class="progress" aria-hidden="true"><i style="width:${Math.round(index / total * 100)}%"></i></div>
-<div class="headline"><div class="bignum" aria-hidden="true">${numHtml(l.num)}</div><span class="k">${l.minutes ? `${l.minutes} min read` : ''}</span></div>
+<main class="lesson" data-lesson-id="${esc(l.id)}" data-lesson-title="${esc(l.num)} · ${esc(l.title)}">
+<section class="lhero zellige"><div class="wrap">
+<div class="crumbs k"><a href="../index.html#part-${l.part}">← Part ${l.part} · ${esc(partTitle)}</a><span>${index} / ${total}</span></div>
+<div class="lnum"><div class="bignum" aria-hidden="true">${numHtml(l.num)}</div></div>
 <h1 class="title"><span class="sr">Lesson ${esc(l.num)}: </span>${esc(l.title)}</h1>
-<div class="idea"><p>${l.idea}${ar(l.darija)}</p></div>
-</div>
+<p class="lidea">${l.idea}${ar(l.darija)}</p>
+<div class="meta"><span>${l.minutes || 5} min read</span><span>${l.sections.length} sections</span><span>${l.quiz.length}-question quiz</span>${l.video ? '<span>video</span>' : ''}</div>
+</div></section>
+<div class="wrap">
+${toc}
 ${stage}
 ${sections}
-<div class="cards2 reveal">
+<div class="duo reveal">
 <div class="exam"><span class="k">Exam asks</span><p class="q">${l.exam.q}</p><p class="a">${l.exam.a}</p></div>
 <div class="trap"><span class="k">Trap</span><p>${l.trap}</p></div>
 </div>
 ${vid}
 <form class="quiz" data-quiz="${esc(l.id)}">
-<h2>Check yourself</h2><p style="margin:0;color:var(--muted)">Tap an answer to see if it's right, and why.</p>
+<span class="k" style="color:var(--gold)">Check yourself</span><h2>Quick quiz</h2><p class="sub">${l.quiz.length} questions. Answer, read the reason, move on.</p>
+<div class="qdots" aria-hidden="true">${l.quiz.map(() => '<i></i>').join('')}</div>
 ${quiz}
 <p class="score" aria-live="polite"></p>
 </form>
-<nav class="pager" aria-label="Lesson navigation">
-${prev ? `<a href="${prev.id}.html"><span class="k">← Previous</span><span class="t">${esc(prev.title)}</span></a>` : '<span></span>'}
-${next ? `<a class="next" href="${next.id}.html"><span class="k">Next →</span><span class="t">${esc(next.title)}</span></a>` : `<a class="next" href="../exam/index.html"><span class="k">Next →</span><span class="t">Exam room</span></a>`}
-</nav>
+${next ? `<a class="nextcard" href="${next.id}.html"><span class="k">Next lesson · ${next.id.replace('-', '.')}</span><span class="t">${esc(next.title)}</span><span class="go" aria-hidden="true">→</span></a>` : `<a class="nextcard" href="../exam/index.html"><span class="k">You finished every lesson</span><span class="t">Go to the exam room</span><span class="go" aria-hidden="true">→</span></a>`}
+${prev ? `<a class="prevlink" href="${prev.id}.html">← Previous: ${esc(prev.title)}</a>` : ''}
+</div>
 </main>`;
-  return page({ title: `${l.num} ${l.title} · Linguistics S3`, body, depth: 1, desc: l.idea.replace(/<[^>]+>/g, '') });
+  return page({ title: `${l.num} ${l.title} · Linguistics S3`, body, depth: 1, desc: strip(l.idea), part: l.part });
 }
 
-export function renderExamHome() {
+/* ---------- Exam room ---------- */
+export function renderExamHome(extra = '') {
   const body = `
-<main class="wrap lesson">
-<div class="lesson-top">
-<div class="crumb k"><a href="../index.html">← Home</a><span>Exam room</span></div>
-<div class="headline"><div class="bignum" aria-hidden="true">✦</div><span class="k">28 December 2026</span></div>
+<main class="lesson">
+<section class="lhero zellige"><div class="wrap">
+<div class="crumbs k"><a href="../index.html">← Home</a><span>Exam room</span></div>
+<div class="lnum"><div class="bignum" aria-hidden="true" style="color:var(--gold)">28<small>.12</small></div></div>
 <h1 class="title">The exam room</h1>
-<div class="idea"><p>Know the rules of the game before you play it.<bdi dir="rtl" lang="ar">عرف القواعد ديال الامتحان قبل ما تدخل</bdi></p></div>
+<p class="lidea">Know the rules of the game before you play it.<bdi dir="rtl" lang="ar">عرف القواعد ديال الامتحان قبل ما تدخل</bdi></p>
+</div></section>
+<div class="wrap">
+<section class="block reveal"><div class="shead"><span class="sn" style="color:var(--gold-ink)">01</span><h2>How the exam works</h2></div>
+<div class="cards">
+<div class="card"><span class="big" style="color:var(--gold-ink)">1h30</span><h4>Four parts</h4><p>Phonetics, phonology, morphology, syntax. About 5 points each, so about 20 minutes per part.</p></div>
+<div class="card"><span class="big" style="color:var(--red)">½</span><h4>Canadian grading</h4><p>If <b>more than half</b> of an exercise is wrong, the whole exercise scores 0. Never rush one part.</p></div>
+<div class="card"><span class="big" style="color:var(--green)">why</span><h4>Always justify</h4><p>A right answer with no reason loses points. One short sentence of reason is enough.</p></div>
+</div></section>
+${extra}
 </div>
-<section class="block reveal"><h2>How the exam works</h2>
-<div class="scroll"><table>
-<tr><th>Rule</th><th>What it means for you</th></tr>
-<tr><td><b>1h30</b>, four parts</td><td>Phonetics, phonology, morphology, syntax: about 5 points each, so about 20 minutes per part.</td></tr>
-<tr><td>Canadian grading</td><td>If <b>more than half</b> of an exercise is wrong, that exercise scores 0. Don't rush one part to save time.</td></tr>
-<tr><td>Always justify</td><td>A right answer with no reason loses points. Write the reason in one short sentence.</td></tr>
-</table></div>
-</section>
-<section class="block reveal"><h2>Coming here soon</h2>
-<p>Model answers for every question type, every trap in one page, a timed mock exam, a glossary and search.</p>
-<p>Meanwhile, your <a href="../exam-map.html">exam mind map</a> is still here.</p>
-</section>
 </main>`;
-  return page({ title: 'Exam room · Linguistics S3', body, depth: 1 });
+  return page({ title: 'Exam room · Linguistics S3', body, depth: 1, part: 0 });
 }

@@ -56,5 +56,5 @@ test('exam room page states the exam rules and links the old map', async () => {
   const html = renderExamHome();
   assert.ok(html.includes('1h30'));
   assert.ok(html.includes('more than half'));
-  assert.ok(html.includes('href="../exam-map.html"'));
+  assert.ok(!html.includes('exam-map'));
 });
