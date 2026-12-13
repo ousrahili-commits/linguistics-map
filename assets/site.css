@@ -44,7 +44,7 @@ bdi[lang=ar]{font-family:'Segoe UI','Noto Naskh Arabic','Geeza Pro',Tahoma,sans-
 .hero .meta{display:flex;justify-content:space-between;font-size:14px;color:#e6e8ff;margin-top:8px}
 .parts{display:grid;gap:12px;padding:22px 0 8px}
 .part{display:flex;gap:16px;align-items:center;background:var(--paper);border-radius:70px var(--r) var(--r) 70px;padding:12px 18px 12px 12px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
-.part:hover{transform:translateY(-2px);box-shadow:0 1px 0 var(--sand),0 22px 44px rgba(31,47,174,.13)}
+.part:hover{transform:translateY(-2px);box-shadow:0 1px 0 var(--sand),0 22px 44px rgba(22,21,43,.12)}
 .badge{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:italic 30px/1 var(--serif);background:#ece2cf;color:var(--ink)}
 .part.started .badge{background:var(--blue);color:#fff}
 .part.done .badge{background:var(--gold)}
