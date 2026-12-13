@@ -54,7 +54,7 @@ bdi[lang=ar]{font-family:'Segoe UI','Noto Naskh Arabic','Geeza Pro',Tahoma,sans-
 .examcard{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--ink);color:#fff;border-radius:var(--r);padding:20px;text-decoration:none;margin:6px 0 30px}
 .examcard .k{color:var(--gold)}
 .examcard p{margin:6px 0 0;color:#d6d4e6}
-.examcard span{font-size:24px}
+.examcard>span:last-child{font-size:24px}
 .lessonlist{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:8px}
 .lessonlist a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;background:var(--paper);border-radius:14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 0 var(--sand)}
 .lessonlist .n{font:italic 20px var(--serif);color:var(--blue);min-width:2.4em}
