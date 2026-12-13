@@ -22,3 +22,33 @@ export function gradeQuiz(quiz, picks) {
 export function partProgress(part, store) {
   return { done: part.lessons.filter(id => store.get(id).done).length, total: part.lessons.length };
 }
+
+/* Phonology data problems. */
+const MODS = new Set(['ʰ', 'ː', 'ˑ', '\u0303', '\u031A', '˺', 'ʷ', 'ʲ', '\u0329', '\u0325', '\u032A']);
+const AFFRICATES = ['tʃ', 'dʒ', 'ts', 'tɕ'];
+export function segments(word) {
+  const out = [], chars = [...word.replace(/[[\]/]/g, '')];
+  for (let i = 0; i < chars.length; i++) {
+    const two = chars[i] + (chars[i + 1] || '');
+    if (AFFRICATES.includes(two)) { out.push(two); i++; }
+    else if (MODS.has(chars[i]) && out.length) out[out.length - 1] += chars[i];
+    else out.push(chars[i]);
+  }
+  return out;
+}
+export function environments(words, a, b) {
+  const env = () => ({ before: new Set(), after: new Set() });
+  const res = { a: env(), b: env(), minimalPairs: [] };
+  const segs = words.map(segments);
+  segs.forEach(s => s.forEach((x, i) => {
+    const side = x === a ? res.a : x === b ? res.b : null;
+    if (side) { side.before.add(i ? s[i - 1] : '#'); side.after.add(i < s.length - 1 ? s[i + 1] : '#'); }
+  }));
+  for (let i = 0; i < segs.length; i++) for (let j = i + 1; j < segs.length; j++) {
+    const [s, t] = [segs[i], segs[j]];
+    if (s.length !== t.length) continue;
+    const diff = s.map((x, k) => [x, t[k]]).filter(([x, y]) => x !== y);
+    if (diff.length === 1 && ((diff[0][0] === a && diff[0][1] === b) || (diff[0][0] === b && diff[0][1] === a))) res.minimalPairs.push([words[i], words[j]]);
+  }
+  return res;
+}

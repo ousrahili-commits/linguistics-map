@@ -127,11 +127,15 @@ if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
   reveals.forEach(el => io.observe(el));
 } else reveals.forEach(el => el.classList.add('in'));
+// Safety net: if the browser never reports visibility, show everything anyway.
+setTimeout(() => reveals.forEach(el => el.classList.add('in')), 2500);
 
 /* Interactive widgets: assets/widgets/<name>.js exports mount(el, config). */
 const widgets = $$('[data-widget]');
 if (widgets.length) {
   const load = async el => {
+    if (el.dataset.loaded) return;
+    el.dataset.loaded = '1';
     try {
       const mod = await import(`${root}assets/widgets/${el.dataset.widget}.js`);
       mod.mount(el, el.dataset.config ? JSON.parse(el.dataset.config) : {});
@@ -144,4 +148,5 @@ if (widgets.length) {
     const wo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { wo.unobserve(e.target); load(e.target); } }), { rootMargin: '300px' });
     widgets.forEach(el => wo.observe(el));
   } else widgets.forEach(load);
+  setTimeout(() => widgets.forEach(load), 2500);
 }

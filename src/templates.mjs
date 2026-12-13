@@ -128,7 +128,7 @@ ${q.choices.map((c, j) => `<label><input type="radio" name="q${i}" value="${j}">
 </fieldset>`).join('');
   const sections = l.sections.map((s, i) => `<section class="block reveal" id="s${i + 1}">${s.h ? `<div class="shead"><span class="sn">${String(i + 1).padStart(2, '0')}</span><h2>${esc(s.h)}</h2></div>` : ''}${s.html}</section>`).join('');
   const toc = l.sections.filter(s => s.h).length > 2 ? `<nav class="toc" aria-label="On this page">${l.sections.map((s, i) => s.h ? `<a href="#s${i + 1}"><b>${String(i + 1).padStart(2, '0')}</b>${esc(s.h)}</a>` : '').join('')}</nav>` : '';
-  const stage = l.widget ? `<div class="stage zellige reveal" data-widget="${esc(l.widget)}"${l.widgetData ? ` data-config='${esc(JSON.stringify(l.widgetData))}'` : ''}><span class="k">${esc(l.widgetLabel || 'Try it')}</span><noscript><p>This interactive part needs JavaScript.</p></noscript></div>` : '';
+  const stage = l.widget ? `<div class="stage zellige reveal" data-widget="${esc(l.widget)}"${l.widgetData ? ` data-config="${esc(JSON.stringify(l.widgetData))}"` : ''}><span class="k">${esc(l.widgetLabel || 'Try it')}</span><noscript><p>This interactive part needs JavaScript.</p></noscript></div>` : '';
   const vid = l.video ? videoSlot(typeof l.video === 'string' ? l.video : l.video.id, l.video.title || 'Watch the video') : '';
   const body = `
 <main class="lesson" data-lesson-id="${esc(l.id)}" data-lesson-title="${esc(l.num)} · ${esc(l.title)}">
