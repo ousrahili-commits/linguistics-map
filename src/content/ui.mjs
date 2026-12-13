@@ -7,9 +7,9 @@ export const note = html => `<div class="note">${html}</div>`;
 export const p = html => `<p>${html}</p>`;
 export const ul = items => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
 // cards([{ big?, tag?, t, d }])
-export const cards = items => `<div class="cards">${items.map(c => `<div class="card">${c.big ? `<span class="big">${c.big}</span>` : ''}${c.tag ? `<span class="tag">${c.tag}</span>` : ''}${c.t ? `<h4>${c.t}</h4>` : ''}${c.d ? `<p>${c.d}</p>` : ''}</div>`).join('')}</div>`;
+export const cards = items => `<div class="cards">${items.map(c => `<div class="card">${c.big ? `<span class="big">${c.big}</span>` : ''}${c.tag ? `<span class="tag">${c.tag}</span>` : ''}${c.t ? `<h3>${c.t}</h3>` : ''}${c.d ? `<p>${c.d}</p>` : ''}</div>`).join('')}</div>`;
 // vs({ t, html }, { t, html })
-export const vs = (a, b) => `<div class="vs"><div><h4>${a.t}</h4>${a.html}</div><div><h4>${b.t}</h4>${b.html}</div></div>`;
+export const vs = (a, b) => `<div class="vs"><div><h3>${a.t}</h3>${a.html}</div><div><h3>${b.t}</h3>${b.html}</div></div>`;
 // steps([{ t, d }])
 export const steps = items => `<ol class="steps">${items.map(s => `<li><b>${s.t}</b>${s.d || ''}</li>`).join('')}</ol>`;
 // flips([{ f, sub?, b }]) tap to flip

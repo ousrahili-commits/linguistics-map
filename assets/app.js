@@ -183,7 +183,7 @@ if (sbox) {
     if (!idx) idx = await fetch(`${root}assets/search.json`).then(r => r.json()).catch(() => []);
     const res = search(idx, sbox.value);
     out.innerHTML = sbox.value.trim().length < 2 ? '' : res.length
-      ? res.map(r => `<a class="card" style="text-decoration:none;display:block" href="${root}lessons/${r.id}.html"><span class="tag">Lesson ${r.num}</span><h4>${r.title}</h4></a>`).join('')
+      ? res.map(r => `<a class="card" style="text-decoration:none;display:block" href="${root}lessons/${r.id}.html"><span class="tag">Lesson ${r.num}</span><h3>${r.title}</h3></a>`).join('')
       : '<p style="color:var(--muted)">Nothing found. Try another word.</p>';
   });
 }

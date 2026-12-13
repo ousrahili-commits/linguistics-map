@@ -41,10 +41,10 @@ for (const p of parts) {
 mkdirSync(join(outDir, 'exam'), { recursive: true });
 const ordered = order.map(id => lessons[id]);
 const examLinks = `<section class="block reveal"><div class="shead"><span class="sn" style="color:var(--gold-ink)">02</span><h2>Practise</h2></div><div class="cards">
-<a class="card" href="mock.html" style="text-decoration:none"><span class="big" style="color:var(--gold-ink)">90′</span><h4>Mock exam</h4><p>A full 1h30 paper in the real format, with a key.</p></a>
-<a class="card" href="models.html" style="text-decoration:none"><span class="big" style="color:var(--gold-ink)">✓</span><h4>Model answers</h4><p>How to answer every question type, with the reason.</p></a>
-<a class="card" href="traps.html" style="text-decoration:none"><span class="big" style="color:var(--red)">!</span><h4>Every trap</h4><p>${ordered.length} traps in one page. Read it the night before.</p></a>
-<a class="card" href="glossary.html" style="text-decoration:none"><span class="big" style="color:var(--gold-ink)">A–Z</span><h4>Glossary</h4><p>${glossary.length} key terms in one line each.</p></a>
+<a class="card" href="mock.html" style="text-decoration:none"><span class="big" style="color:var(--gold-ink)">90′</span><h3>Mock exam</h3><p>A full 1h30 paper in the real format, with a key.</p></a>
+<a class="card" href="models.html" style="text-decoration:none"><span class="big" style="color:var(--gold-ink)">✓</span><h3>Model answers</h3><p>How to answer every question type, with the reason.</p></a>
+<a class="card" href="traps.html" style="text-decoration:none"><span class="big" style="color:var(--red)">!</span><h3>Every trap</h3><p>${ordered.length} traps in one page. Read it the night before.</p></a>
+<a class="card" href="glossary.html" style="text-decoration:none"><span class="big" style="color:var(--gold-ink)">A–Z</span><h3>Glossary</h3><p>${glossary.length} key terms in one line each.</p></a>
 </div></section>
 <section class="block reveal"><div class="shead"><span class="sn" style="color:var(--gold-ink)">03</span><h2>Find anything</h2></div>
 <input type="search" data-search placeholder="Search every lesson: uvular, allomorph, X-bar…" style="width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);font:16px var(--sans);background:var(--card)"><div data-results style="display:grid;gap:8px;margin-top:12px"></div></section>

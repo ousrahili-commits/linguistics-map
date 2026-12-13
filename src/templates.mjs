@@ -69,13 +69,13 @@ ${leaves}
     d += .18;
     return g;
   }).join('');
-  const lists = parts.map(p => `<template data-list="${p.n}"><h3>${p.n} · ${esc(p.title)}</h3><p>${esc(p.blurb)}</p><ol>${p.lessons.map(id => `<li><a href="lessons/${id}.html"><span class="n">${id.replace('-', '.')}</span><span>${esc(lessonsById[id]?.title || 'Coming soon')}</span><span class="ok" data-done="${id}" hidden>✓</span></a></li>`).join('')}</ol></template>`).join('');
+  const lists = parts.map(p => `<template data-list="${p.n}"><h2>${p.n} · ${esc(p.title)}</h2><p>${esc(p.blurb)}</p><ol>${p.lessons.map(id => `<li><a href="lessons/${id}.html"><span class="n">${id.replace('-', '.')}</span><span>${esc(lessonsById[id]?.title || 'Coming soon')}</span><span class="ok" data-done="${id}" hidden>✓</span></a></li>`).join('')}</ol></template>`).join('');
   return `<div class="mm mm-anim" data-mindmap>
 <svg viewBox="0 0 400 400" role="group" aria-label="Mind map of the module: tap a part to see its lessons">
 ${branches}
 <g class="center pop" style="--d:0s"><circle cx="${C}" cy="${C}" r="50" fill="#f5b335"/><text x="${C}" y="${C - 2}" text-anchor="middle" font-size="19" font-style="italic" fill="#0e0d1f">Linguistics</text><text x="${C}" y="${C + 17}" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="1.5" fill="#0e0d1f" font-family="Plus Jakarta Sans, sans-serif">36 LESSONS</text></g>
 </svg>
-<div class="mm-panel" aria-live="polite"><h3>Tap a branch</h3><p>Each colour is one part of the module. Tap it to see its lessons. Dots fill up as you finish lessons.</p></div>
+<div class="mm-panel" aria-live="polite"><h2>Tap a branch</h2><p>Each colour is one part of the module. Tap it to see its lessons. Dots fill up as you finish lessons.</p></div>
 ${lists}
 </div>`;
 }
@@ -174,9 +174,9 @@ export function renderExamHome(extra = '') {
 <div class="wrap">
 <section class="block reveal"><div class="shead"><span class="sn" style="color:var(--gold-ink)">01</span><h2>How the exam works</h2></div>
 <div class="cards">
-<div class="card"><span class="big" style="color:var(--gold-ink)">1h30</span><h4>Four parts</h4><p>Phonetics, phonology, morphology, syntax. About 5 points each, so about 20 minutes per part.</p></div>
-<div class="card"><span class="big" style="color:var(--red)">½</span><h4>Canadian grading</h4><p>If <b>more than half</b> of an exercise is wrong, the whole exercise scores 0. Never rush one part.</p></div>
-<div class="card"><span class="big" style="color:var(--green)">why</span><h4>Always justify</h4><p>A right answer with no reason loses points. One short sentence of reason is enough.</p></div>
+<div class="card"><span class="big" style="color:var(--gold-ink)">1h30</span><h3>Four parts</h3><p>Phonetics, phonology, morphology, syntax. About 5 points each, so about 20 minutes per part.</p></div>
+<div class="card"><span class="big" style="color:var(--red)">½</span><h3>Canadian grading</h3><p>If <b>more than half</b> of an exercise is wrong, the whole exercise scores 0. Never rush one part.</p></div>
+<div class="card"><span class="big" style="color:var(--green)">why</span><h3>Always justify</h3><p>A right answer with no reason loses points. One short sentence of reason is enough.</p></div>
 </div></section>
 ${extra}
 </div>
@@ -210,13 +210,13 @@ export function renderMock(sections) {
 <div class="key" style="margin-top:24px"><span class="k">How to use it</span>Close your notes. Press start: you have <b>1h30</b>, like the real exam. Answer on paper, then open each key and mark yourself. Remember: more than half wrong in an exercise = 0.</div>
 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0"><button type="button" class="btn" data-timer="90">Start the 1h30 timer</button><span class="k" data-clock style="font-size:22px;letter-spacing:.04em;color:var(--text)">90:00</span></div>
 ${sections.map((s, i) => `<section class="mock-part block"><div class="shead"><span class="sn" style="color:var(--gold-ink)">Part ${i + 1} · about 5 pts</span><h2>${esc(s.part)}</h2></div>
-${s.items.map((it, j) => `<div class="card" style="margin:12px 0"><h4>${i + 1}.${j + 1} ${it.q}</h4>${it.data ? `<div style="margin-top:8px">${it.data}</div>` : ''}<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800;color:var(--gold-ink)">Show the key</summary><div style="margin-top:8px">${it.key}</div></details></div>`).join('')}
+${s.items.map((it, j) => `<div class="card" style="margin:12px 0"><h3>${i + 1}.${j + 1} ${it.q}</h3>${it.data ? `<div style="margin-top:8px">${it.data}</div>` : ''}<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800;color:var(--gold-ink)">Show the key</summary><div style="margin-top:8px">${it.key}</div></details></div>`).join('')}
 </section>`).join('')}`;
   return subPage('Mock exam', '1h30 · 4 parts', '90<small>′</small>', 'A full practice exam in the format of the real one, with a key for every question.', inner);
 }
 
 export function renderGlossary(terms) {
   const inner = `<section class="block"><input type="search" placeholder="Filter the glossary…" data-filter=".gl-item" style="width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);font:16px var(--sans);background:var(--card)">
-<div style="display:grid;gap:8px;margin-top:14px">${terms.map(([t, d, id]) => `<div class="card gl-item"><h4>${t}</h4><p>${d}${id ? ` <a href="../lessons/${id}.html">${id.replace('-', '.')} →</a>` : ''}</p></div>`).join('')}</div></section>`;
+<div style="display:grid;gap:8px;margin-top:14px">${terms.map(([t, d, id]) => `<div class="card gl-item"><h3>${t}</h3><p>${d}${id ? ` <a href="../lessons/${id}.html">${id.replace('-', '.')} →</a>` : ''}</p></div>`).join('')}</div></section>`;
   return subPage('Glossary', `${terms.length} terms`, 'A<small>–Z</small>', 'Every key term of the module in one line, with the lesson where it is explained.', inner);
 }
