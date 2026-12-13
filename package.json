@@ -1,0 +1,6 @@
+{
+  "name": "linguistics-s3",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test", "build": "node src/build.mjs" }
+}
