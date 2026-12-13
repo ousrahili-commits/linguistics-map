@@ -50,3 +50,11 @@ test('build fails on an invalid lesson', () => {
   catch { failed = true; }
   assert.ok(failed);
 });
+
+test('exam room page states the exam rules and links the old map', async () => {
+  const { renderExamHome } = await import('../src/templates.mjs');
+  const html = renderExamHome();
+  assert.ok(html.includes('1h30'));
+  assert.ok(html.includes('more than half'));
+  assert.ok(html.includes('href="../exam-map.html"'));
+});

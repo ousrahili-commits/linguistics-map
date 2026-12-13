@@ -3,7 +3,7 @@ import { join, resolve, dirname } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { parts } from './content/parts.mjs';
 import { validateLesson } from './validate.mjs';
-import { renderHome, renderLesson } from './templates.mjs';
+import { renderHome, renderLesson, renderExamHome } from './templates.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const arg = (name, def) => { const i = process.argv.indexOf(name); return i > 0 ? resolve(process.argv[i + 1]) : def; };
@@ -36,4 +36,6 @@ for (const p of parts) {
     }));
   }
 }
+mkdirSync(join(outDir, 'exam'), { recursive: true });
+writeFileSync(join(outDir, 'exam', 'index.html'), renderExamHome());
 console.log(`Built home + ${order.length} lessons into ${outDir}`);

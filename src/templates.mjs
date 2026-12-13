@@ -112,3 +112,28 @@ ${next ? `<a class="next" href="${next.id}.html"><span class="k">Next →</span>
 </main>`;
   return page({ title: `${l.num} ${l.title} · Linguistics S3`, body, depth: 1, desc: l.idea.replace(/<[^>]+>/g, '') });
 }
+
+export function renderExamHome() {
+  const body = `
+<main class="wrap lesson">
+<div class="lesson-top">
+<div class="crumb k"><a href="../index.html">← Home</a><span>Exam room</span></div>
+<div class="headline"><div class="bignum" aria-hidden="true">✦</div><span class="k">28 December 2026</span></div>
+<h1 class="title">The exam room</h1>
+<div class="idea"><p>Know the rules of the game before you play it.<bdi dir="rtl" lang="ar">عرف القواعد ديال الامتحان قبل ما تدخل</bdi></p></div>
+</div>
+<section class="block reveal"><h2>How the exam works</h2>
+<div class="scroll"><table>
+<tr><th>Rule</th><th>What it means for you</th></tr>
+<tr><td><b>1h30</b>, four parts</td><td>Phonetics, phonology, morphology, syntax: about 5 points each, so about 20 minutes per part.</td></tr>
+<tr><td>Canadian grading</td><td>If <b>more than half</b> of an exercise is wrong, that exercise scores 0. Don't rush one part to save time.</td></tr>
+<tr><td>Always justify</td><td>A right answer with no reason loses points. Write the reason in one short sentence.</td></tr>
+</table></div>
+</section>
+<section class="block reveal"><h2>Coming here soon</h2>
+<p>Model answers for every question type, every trap in one page, a timed mock exam, a glossary and search.</p>
+<p>Meanwhile, your <a href="../exam-map.html">exam mind map</a> is still here.</p>
+</section>
+</main>`;
+  return page({ title: 'Exam room · Linguistics S3', body, depth: 1 });
+}
