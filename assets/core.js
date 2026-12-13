@@ -52,3 +52,21 @@ export function environments(words, a, b) {
   }
   return res;
 }
+
+/* Labelled brackets ↔ trees: "[S [NP John] [VP left]]" → { label, children: [node | word] } */
+export function parseBrackets(s) {
+  const toks = s.match(/\[|\]|[^\s[\]]+/g) || [];
+  let i = 0;
+  const node = () => {
+    i++; // skip [
+    const n = { label: toks[i++], children: [] };
+    while (i < toks.length && toks[i] !== ']') n.children.push(toks[i] === '[' ? node() : toks[i++]);
+    i++; // skip ]
+    return n;
+  };
+  return toks[0] === '[' ? node() : null;
+}
+export const toBrackets = t => typeof t === 'string' ? t : `[${t.label} ${t.children.map(toBrackets).join(' ')}]`;
+
+const INFLECTIONS = ['-s (plural)', "-'s", '-s (3rd person)', '-ed', '-ing', '-en', '-er (comparative)', '-est'];
+export const classifyAffix = a => INFLECTIONS.includes(a) ? 'inflectional' : 'derivational';
