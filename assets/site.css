@@ -117,6 +117,7 @@ body.dark .chip.solid{background:var(--gold);color:var(--ink);border-color:var(-
 .lnum{display:flex;align-items:flex-end;gap:14px;margin-top:22px}
 .bignum{font:italic 300 clamp(108px,30vw,170px)/.74 var(--display);letter-spacing:-.04em;color:var(--accent);font-variation-settings:"opsz" 144}
 .bignum small{font-size:.48em;letter-spacing:-.02em}
+[data-part="1"] .bignum{color:#6f86ff} /* p1 blue is 3.7:1 on --ink; this tint is 5.5:1 */
 h1.title{font:400 clamp(34px,8.6vw,58px)/1.02 var(--display);letter-spacing:-.02em;margin:18px 0 0}
 .lidea{margin:16px 0 0;font-size:18.5px;color:#dcd9ee;line-height:1.6}
 .lidea b{color:#fff}
