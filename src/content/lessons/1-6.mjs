@@ -1,7 +1,7 @@
 import { q, key, cards, vs, table, steps, note, p, ipa, flips } from '../ui.mjs';
 
 export default {
-  id: '1-6', part: 1, num: '1.6', minutes: 8,
+  id: '1-6', part: 1, num: '1.6', minutes: 11,
   title: 'Vowels',
   idea: 'Vowels <b>shape the open airstream</b>: nothing blocks the air. We describe them by <b>tongue height</b>, <b>front or back</b>, <b>lip rounding</b> and <b>length</b>.',
   darija: 'الحروف الصائتة: الهوا كيدوز حر، والفم هو اللي كيتبدل',
@@ -11,14 +11,31 @@ export default {
     { h: 'Vowels vs consonants', html:
       vs({ t: 'Consonants', html: p('The air is <b>blocked or narrowed</b> somewhere. Described by voicing, place, manner.') },
          { t: 'Vowels', html: p('The air flows <b>freely</b>. The tongue and lips only change the shape of the mouth. Always voiced.') }) },
+    { h: 'How to read the vowel chart', html:
+      p('The chart at the top of this page is a <b>map of your mouth</b>, seen from the side, with your lips on the left.') +
+      steps([
+        { t: 'Left to right = front to back', d: p('The left edge is the front of your mouth, just behind your teeth. The right edge is the back, near your throat. That is why ' + ipa('[iː]') + ' is on the left and ' + ipa('[uː]') + ' on the right.') },
+        { t: 'Top to bottom = high to low', d: p('At the top, your tongue is close to the roof of your mouth and your jaw is almost closed. At the bottom, your tongue is low and your jaw is wide open. That is why ' + ipa('[iː]') + ' is at the top and ' + ipa('[æ]') + ' at the bottom.') },
+        { t: 'Where a vowel sits = two labels at once', d: p(ipa('[æ]') + ' is bottom left, so it is <b>low front</b>. ' + ipa('[uː]') + ' is top right, so it is <b>high back</b>. The map does not show the lips or the length: you add those yourself.') },
+      ]) +
+      note('<b>Why is the chart slanted?</b> When your jaw opens, your tongue cannot reach as far forward, so the low front corner is pulled in. The chart is wider at the top than at the bottom.') },
     { h: 'The four labels', html:
       cards([
-        { big: '↕', tag: 'Height', t: 'How high is the tongue?', d: '<b>High</b> (close) ' + ipa('[iː]') + ', <b>mid</b> ' + ipa('[e]') + ', <b>low</b> (open) ' + ipa('[æ]') + '. Your jaw opens as the tongue goes down.' },
-        { big: '↔', tag: 'Backness', t: 'Which part is highest?', d: '<b>Front</b> ' + ipa('[iː]') + ', <b>central</b> ' + ipa('[ə]') + ', <b>back</b> ' + ipa('[uː]') + '.' },
-        { big: '◯', tag: 'Lips', t: 'Rounded or not?', d: '<b>Rounded</b> ' + ipa('[uː] [ʊ] [ɔː] [ɒ]') + '. All others are <b>unrounded</b> (spread like a smile, or neutral).' },
-        { big: 'ː', tag: 'Length', t: 'Long or short?', d: '<b>Long</b> (tense) ' + ipa('[iː] [ɑː] [ɔː] [uː] [ɜː]') + '; <b>short</b> (lax) the other seven.' },
+        { big: '↕', tag: 'Height', t: 'How high is the tongue?', d: '<b>High</b> (close) ' + ipa('[iː]') + ', <b>mid</b> ' + ipa('[e]') + ', <b>low</b> (open) ' + ipa('[æ]') + '. <b>Feel it:</b> put a hand under your chin and say <i>beat, bit, bet, bat</i>. Your jaw drops a little at each word, because your tongue goes down.' },
+        { big: '↔', tag: 'Backness', t: 'Which part is highest?', d: '<b>Front</b> ' + ipa('[iː]') + ', <b>central</b> ' + ipa('[ə]') + ', <b>back</b> ' + ipa('[uː]') + '. <b>Feel it:</b> say "ee" ' + ipa('[iː]') + ' then "oo" ' + ipa('[uː]') + ' without stopping. Your tongue slides back in your mouth.' },
+        { big: '◯', tag: 'Lips', t: 'Rounded or not?', d: '<b>Rounded</b> ' + ipa('[uː] [ʊ] [ɔː] [ɒ]') + '. All others are <b>unrounded</b> (spread like a smile, or neutral). <b>Feel it:</b> look in a mirror. "ee" spreads your lips; "oo" pushes them into a circle.' },
+        { big: 'ː', tag: 'Length', t: 'Long or short?', d: '<b>Long</b> (tense) ' + ipa('[iː] [ɑː] [ɔː] [uː] [ɜː]') + '; <b>short</b> (lax) the other seven. The mark ' + ipa('ː') + ' after a symbol means long. <b>Feel it:</b> the vowel of <i>beat</i> lasts longer than the vowel of <i>bit</i>.' },
       ]) +
       key('<b>Description order:</b> height + backness + rounding (+ length). ' + ipa('[uː]') + ' = high back rounded, long.') },
+    { h: 'Describe any vowel in 4 steps', html:
+      p('Say the key word slowly and ask four questions, always in this order.') +
+      steps([
+        { t: 'Height', d: p('Is your jaw almost closed (<b>high</b>), half open (<b>mid</b>) or wide open (<b>low</b>)?') },
+        { t: 'Backness', d: p('Is your tongue pushed forward (<b>front</b>), resting in the middle (<b>central</b>) or pulled back (<b>back</b>)?') },
+        { t: 'Lips', d: p('Are your lips in a circle (<b>rounded</b>) or not (<b>unrounded</b>)?') },
+        { t: 'Length', d: p('Is there a ' + ipa('ː') + ' after the symbol? Then it is <b>long</b>. If not, it is <b>short</b>.') },
+      ]) +
+      key(ipa('[ɒ]') + ' in <i>pot</i>: jaw wide open → <b>low</b>. Tongue pulled back → <b>back</b>. Lips a little round → <b>rounded</b>. No ' + ipa('ː') + ' → <b>short</b>. Answer: <b>low back rounded, short</b>.', 'Worked example') },
     { h: 'The 12 English vowels', html:
       p('This classification follows your course handout. Use the key words from class to remember each vowel.') +
       table(['Vowel', 'Key word', 'Description'], [

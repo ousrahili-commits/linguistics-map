@@ -49,6 +49,16 @@ test('English and IPA inside Darija keep left-to-right order', () => {
   assert.ok(mixed.includes('حذف). <bdi dir="ltr">V</bdi> = صائت (<bdi dir="ltr">bad</bdi> طويلة على <bdi dir="ltr">bat</bdi>).</p>'));
 });
 
+test('English bits from different sentences are never glued into one block', () => {
+  const box = ar => renderLesson({ ...lesson, sections: [{ h: 'x', html: '', ar }] }, { partTitle: 'P', index: 1, total: 1 });
+  assert.ok(box('للإنسان (gift). natural evolution = تطور').includes('للإنسان <bdi dir="ltr">(gift)</bdi>. <bdi dir="ltr">natural evolution</bdi> = تطور'));
+  assert.ok(box('مثال (Aztec): no- = ديالي').includes('مثال <bdi dir="ltr">(Aztec)</bdi>: <bdi dir="ltr">no-</bdi> = ديالي'));
+  assert.ok(box('Nadia slept the sofa = * (sleep بلا مفعول).').includes('<bdi dir="ltr">Nadia slept the sofa = *</bdi> (<bdi dir="ltr">sleep</bdi> بلا مفعول).'));
+  assert.ok(box('آخر (I mean). 3) شكون').includes('آخر <bdi dir="ltr">(I mean)</bdi>. 3) شكون'));
+  assert.ok(box('هو [θ] ديال').includes('هو <bdi dir="ltr">[θ]</bdi> ديال'));
+  assert.ok(box('تقريبا (-able: googleable). unproductive يعني').includes('تقريبا <bdi dir="ltr">(-able: googleable)</bdi>. <bdi dir="ltr">unproductive</bdi> يعني'));
+});
+
 test('video slot is a facade with a plain fallback link', () => {
   const s = videoSlot('abc123', 'Title');
   assert.ok(s.includes('data-yt="abc123"'));

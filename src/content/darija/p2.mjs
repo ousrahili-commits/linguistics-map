@@ -38,7 +38,7 @@ export default {
     'obligatory: كل واحد وكل مرة، بحال aspiration فالنجليزية. optional: غير شي ناس ولا غير ملي كيهضرو بالزربة، بحال [t] ف prince.',
   ],
   '2-6': [
-    'خمسة ديال العمليات: assimilation (صوت كيقلد جارو)، dissimilation (جوج أصوات متشابهين كيتفرقو)، insertion (كنزيدو صوت)، deletion (كنحيدو صوت)، metathesis (جوج أصوات كيتبادلو البلايص، بحال زوج → جوز). علاش؟ غالبا باش النطق يكون ساهل.',
+    'خمسة ديال العمليات: assimilation (صوت كيقلد جارو)، dissimilation (جوج أصوات متشابهين كيتفرقو)، insertion (كنزيدو صوت)، deletion (كنحيدو صوت)، metathesis (جوج أصوات كيتبادلو البلايص، بحال زوج ← جوز). علاش؟ غالبا باش النطق يكون ساهل.',
     'assimilation هي أكثر حاجة كتجي فالامتحان: جوج أصوات كيأثرو ف بعضياتهم. regressive: الصوت اللي مورا كيأثر ف اللي قبل (←)، بحال five pounds. progressive: اللي قبل كيأثر ف اللي مورا (→)، بحال worked [wɜːkt]. partial: كيقلد خاصية وحدة. complete: كيولي نفس الصوت بالضبط.',
     'dissimilation: اللاتينية -alis ولات -aris مورا l (angular) باش ما يجيوش جوج l قراب. insertion: prince كتولي [prɪnts]. deletion: camera كتولي [kæmrə]. metathesis: ask كتولي [æks].',
     'قواعد أخرى من القسم: الصائت كيطول قبل صامت voiced (bad طويلة على bat). [aɪ] كتولي [ʌɪ] قبل voiceless ف شي لهجات (write / ride). وفالألمانية، الصامت فاللخر كيولي voiceless: /hund/ → [hunt].',

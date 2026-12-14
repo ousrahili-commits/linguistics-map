@@ -1,20 +1,30 @@
 // Page templates. Content strings are authored by us (trusted HTML); plain-text fields are escaped.
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ar = s => s ? `<bdi dir="rtl" lang="ar">${esc(s)}</bdi>` : '';
-// Darija text: each English/IPA run is isolated left-to-right, or the browser reorders rules like /s/ → [ʃ] / _ i.
-// Punctuation at a run's edges stays with the Arabic; a bracket stays inside only if its partner is inside too.
+// Darija text: each English/IPA piece is isolated left-to-right, or the browser reorders rules like /s/ → [ʃ] / _ i.
+// A non-Arabic run is cut at sentence breaks (". ", ": ") and at brackets whose partner is in another run,
+// so each piece stays beside its own Arabic. Punctuation at a piece's edges stays with the Arabic.
+const ltrPiece = t => {
+  if (!/[A-Za-zÀ-˿Ͱ-Ͽ]/.test(t)) return esc(t);
+  const [, pre, mid, post] = t.match(/^([\s:.!?,;=]*)(.*?)([\s:.!?,;=]*)$/s);
+  return `${esc(pre)}<bdi dir="ltr">${esc(mid)}</bdi>${esc(post)}`;
+};
 const arText = s => String(s).split(/([^؀-ۿ]+)/).map((run, i) => {
-  if (i % 2 === 0 || !/[A-Za-zÀ-˿]/.test(run)) return esc(run);
-  const bal = t => t.split('(').length - t.split(')').length;
-  let a = 0, b = run.length;
-  for (;;) {
-    const t = run.slice(a, b), num = t.match(/^\d+\)\s*/);
-    if (num) a += num[0].length;
-    else if (/^[\s:.!?,=)]/.test(t) || (t[0] === '(' && bal(t) > 0)) a++;
-    else if (/[\s:.!?,=(]$/.test(t) || (t.endsWith(')') && bal(t) < 0)) b--;
-    else break;
+  if (i % 2 === 0) return esc(run);
+  const open = [], lone = new Set(), partner = { ')': '(', ']': '[' };
+  for (let j = 0; j < run.length; j++) {
+    if (run[j] === '(' || run[j] === '[') open.push(j);
+    else if (partner[run[j]]) run[open.at(-1)] === partner[run[j]] ? open.pop() : lone.add(j);
   }
-  return `${esc(run.slice(0, a))}<bdi dir="ltr">${esc(run.slice(a, b))}</bdi>${esc(run.slice(b))}`;
+  open.forEach(j => lone.add(j));
+  let out = '', cur = '', depth = 0; // a sentence break inside paired brackets is not cut: (Where? In the garden)
+  for (let j = 0; j < run.length; j++) {
+    if (lone.has(j)) { out += ltrPiece(cur) + esc(run[j]); cur = ''; continue; }
+    cur += run[j];
+    depth += '(['.includes(run[j]) - ')]'.includes(run[j]);
+    if (!depth && /[.:;!?]/.test(run[j]) && /\s/.test(run[j + 1] ?? '')) { out += ltrPiece(cur); cur = ''; }
+  }
+  return out + ltrPiece(cur);
 }).join('');
 const numHtml = num => { const [a, b] = String(num).split('.'); return b ? `${esc(a)}<small>.${esc(b)}</small>` : esc(a); };
 const strip = s => String(s ?? '').replace(/<[^>]+>/g, '');

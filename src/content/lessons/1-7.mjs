@@ -18,6 +18,7 @@ export default {
         { big: 'əʊ aʊ', tag: 'Closing to [ʊ]', t: 'go, now', d: 'The tongue glides up and back to [ʊ].' },
         { big: 'ɪə eə ʊə', tag: 'Centring to [ə]', t: 'near, hair, tour', d: 'The tongue glides to the middle, schwa.' },
       ]) +
+      p('<b>On the chart at the top</b>, open the three diphthong tabs. Each arrow is one diphthong: it starts at the first vowel and points to where the tongue ends. ' + ipa('[eɪ]') + ' is the arrow from [e] to [ɪ].') +
       key('<b>Closing</b> diphthongs move towards a high (close) vowel. <b>Centring</b> diphthongs move towards the centre [ə]. Centring diphthongs exist because RP lost the r: American English says <i>here</i> with an [r] instead.') },
     { h: 'Triphthongs', html:
       p('Three vowel qualities in one go: a closing diphthong <b>plus schwa</b>. Your class example: <i>fire</i> = diphthong + schwa.') +
