@@ -1,0 +1,65 @@
+// Part 3 · Morphology. One Darija line per section, in section order.
+export default {
+  '3-1': [
+    'شنو هي الكلمة؟ صعيب تعرفها. كاينين تلاتة ديال الاختبارات وحتى واحد ما كامل: كتقدر تجي بوحدها كجواب ("Tea.")، ولكن of ما كتجيش بوحدها. الفراغ فالكتابة، ولكن الصينية ما فيهاش فراغات. والنبر: GREENhouse كلمة وحدة (بيت ديال النباتات)، و green HOUSE جوج كلمات (دار خضرا).',
+    'content words (open class) هوما الأسماء والأفعال والصفات والظروف: فيهم المعنى، وديما كيبانو جداد (selfie). function words (closed class) هوما أدوات التعريف وحروف الجر والضمائر وأدوات الربط والأفعال المساعدة: كيربطو الجملة، وتقريبا عمرهم ما كيتزادو.',
+    'الـ mental lexicon هو القاموس اللي فراسك. على كلمة sleep كتعرف: الصوت ديالها /sliːp/، المعنى ديالها، القواعد ديالها (فعل بلا مفعول، وحتى اسم)، والاستثناءات ديالها: الماضي slept ماشي *sleeped، وهادي خاصك تحفظها.',
+    'إلا سمعتي فعل جديد بحال frimp، ديريكت كتعرف تقول frimped و frimping و frimper. داكشي علاش morphology كتقرا الكلمات الممكنة والقواعد اللي كتبنيهم، ماشي غير الكلمات اللي فالقاموس. وعدد الكلمات الممكنة ما عندوش نهاية.',
+    'المورفولوجيا كتخدم داخل الكلمة (cat + -s = cats)، وحتى بين الكلمات (agreement): That cat sleeps و Those cats sleep، الفعل كيتفق مع الاسم. والنجليزية كتبين شكون دار شنو بترتيب الكلمات، أما اللاتينية فبواحد اللاحقة (-em كتبين المفعول).',
+  ],
+  '3-2': [
+    'المورفيم (morpheme) هو أصغر قطعة فيها معنى. un + break + able = 3 مورفيمات. cat فيها مورفيم واحد (monomorphemic)، و teachers فيها 3: teach + er + s (polymorphemic). حسب القطع اللي فيهم معنى، ماشي الحروف.',
+    'free morpheme يقدر يكون كلمة بوحدو (book، run، the). bound morpheme ما كيجيش بوحدو، ديما لاصق ف شي جذر (un-، -ing، -s، -ness). ف unbreakable، break حرة و un- و -able مربوطين.',
+    'lexical morphemes فيهم معنى غني: حوايج، أفعال، صفات (dog، bite، little). grammatical morphemes فيهم معلومة نحوية ولا كيربطو بين الكلمات (the، their، to، -ed، -s). ف Their maniacal little dog...، الـ grammatical هوما their و -al و -ed و to و the.',
+    'مرات المعنى كاين ولكن ما عندوش شكل كيبان: هادا هو zero morpheme، كنكتبوه Ø. cat = cat + Ø، المفرد ما عندو حتى علامة. sheep = sheep + Ø، جمع بلا لاحقة.',
+    'تمرن: قطع كل كلمة لمورفيمات. musicians = music + ian (شخص) + s (جمع). reconsidered = re (عاود) + consider + ed (ماضي). unusual = un (ماشي) + usual.',
+  ],
+  '3-3': [
+    'root هو القلب ديال الكلمة اللي ما يمكنش تقطعو كثر (kind). affix هو مورفيم مربوط كنزيدوه (un-، -ness). base هو أي حاجة كنزيدو ليها affix. stem هو الـ base اللي كتزاد ليه اللاحقة النحوية (inflection). كاينين حتى جذور مربوطة ما كتجيش بوحدها، بحال -ceive ف receive.',
+    'كاينين 4 ديال الـ affixes: prefix قبل الجذر (unhappy)، suffix مورا الجذر (kindness)، infix وسط الجذر (فالتاغالوغية sulat → sumulat)، و circumfix دايرة بالجذر من جوج جهات (فالألمانية gezeigt). الـ suffixes هوما الأكثر فاللغات.',
+    'فالعربية، الجذر غير صوامت (ك ت ب) وعمرو ما كيجي بوحدو. كندخلو فيه وزن ديال الصوائت (pattern): katab، kaatib، kitaab، maktaba. هادي سميتها non-concatenative morphology، حيت القطع ما كيتلصقوش واحد مورا الآخر، ولكن كيتدخلو فبعضياتهم.',
+    'دابا نتا: الجذر د ر س (study). على وزن CaCaCa كتعطي darasa (قرا)، وعلى وزن ma + CCaCa كتعطي madrasa (البلاصة فين كنقراو). شفتي؟ نفس الجذر، الوزن هو اللي كيبدل المعنى.',
+  ],
+  '3-4': [
+    'النجليزية فيها غير 8 ديال inflections: 1) -s ديال الشخص التالت (likes). 2) -\'s ديال الملكية (child\'s). 3) -s ديال الجمع (girls). 4) -ing (leaving). 5) -ed ديال الماضي (talked). 6) -en (eaten). 7) -er ديال المقارنة (smaller). 8) -est ديال التفضيل (smallest). حفظهم كاملين.',
+    'الـ inflection كتعطي أشكال ديال نفس الكلمة (talk، talks، talked)، وعمرها ما كتبدل النوع: small و smaller بجوج صفات. ما كتزيدش معنى جديد فالقاموس، غير معلومة نحوية (الزمن، العدد، الشخص). والقواعد كتفرضها: two ___ لازم يجي من بعدها جمع.',
+    'الـ inflection كتعبر على grammatical categories: person (أنا، نتا، هو)، number (مفرد، جمع، وحتى المثنى فالعربية: كتابان)، gender (مذكر، مؤنث)، tense (الزمن)، aspect، case. النجليزية كتبين غير شوية منهم، ولغات أخرى كتبين كثر.',
+    'شي أسماء ما كتحسبش (mass nouns): rice، furniture، ما كاينش *furnitures. ولكن فالفرنسية meubles كتحسب، يعني اللغات كيختالفو. والصينية كتحسب بواحد الكلمة زايدة (classifier) بين الرقم والاسم.',
+    'تمرن: taller = inflection (مقارنة). teacher = derivation (فعل ولا اسم ديال شخص). unhappy = derivation، حيت un- prefix، والـ inflections فالنجليزية ديما suffixes. Ali\'s = inflection (ملكية).',
+  ],
+  '3-5': [
+    'الـ derivation كتصاوب كلمة جديدة، وغالبا كتبدل النوع ديالها: اسم ← صفة (careful)، صفة ← ظرف (happily)، صفة ← اسم (happiness)، صفة ← فعل (darken)، فعل ← اسم (singer)، اسم ← فعل (befriend)، فعل ← صفة (readable).',
+    'خطوة بخطوة: ugly (صفة) + -fy = uglify (فعل: "ردو خايب")، ومن بعد uglify + -cation = uglification (اسم). حتى إلا ما لقيتيهاش فالقاموس كتفهمها ديريكت حيت كتعرف القواعد. كلمة القواعد كتسمح بيها وما كيستعملهاش حد سميتها lexical gap.',
+    'كل affix كيختار شمن نوع ديال الـ base يتلصق فيه: re- و dis- و mis- كيتزادو للأفعال وكيعطيو أفعال (replay). -able كتزاد للأفعال وكتعطي صفات (washable). -er و -ist كيعطيو أسماء ديال أشخاص (singer). -ness و -ity كيعطيو أسماء مجردة (kindness).',
+    'productive يعني الـ affix كيتزاد لأي كلمة تقريبا (-able: googleable). unproductive يعني ما بقاش كيخدم (-th: warmth، ولكن ما كاينش *coolth). blocking: إلا كانت كلمة موجودة، كتمنع المنافسة ديالها: thief كتمنع *stealer.',
+    'الفرق: inflection كتعطي شكل ديال نفس الكلمة، ما كتبدلش النوع، غير suffix فاللخر، و 8 فقط. derivation كتعطي كلمة جديدة، غالبا كتبدل النوع، prefix ولا suffix، وبزاف. والترتيب: derivation اللولة و inflection اللخرة (teach + er + s).',
+    'تمرن: singer = derivation (فعل ← اسم). smaller = inflection (مقارنة). friendship = derivation (معنى جديد). walking = inflection. darken = derivation (صفة ← فعل). undo = derivation (معنى معاكس).',
+  ],
+  '3-6': [
+    'سمع: puffs كتسالي بـ [s]، peas بـ [z]، peaches بـ [ɪz]. نفس المعنى (جمع) وتلاتة ديال الأشكال، والشكل كنقدرو نتوقعوه. هادو هوما allomorphs، وكيكونو ف complementary distribution بحال allophones.',
+    'باش تختار اللاحقة، جاوب على 3 أسئلة: 1) واش الصوت اللخر كيشبه للاحقة؟ الجمع مورا sibilant → [ɪz]، والماضي مورا t ولا d → [ɪd]. 2) لا؟ حط يدك على حلقك: إلا كان voiceless → [s] ولا [t]. 3) إلا كان كيهتز (voiced ولا صائت) → [z] ولا [d]. والحرف كيكذب: pens كتكتب بـ s وكتنطق [z].',
+    'الجمع و -s ديال الشخص التالت: [ɪz] مورا sibilants (buses)، [s] مورا voiceless (cats)، [z] مورا voiced (dogs). الماضي -ed: [ɪd] مورا t/d (wanted)، [t] مورا voiceless (walked)، [d] مورا voiced (played). الشكل الأساسي /z/ و /d/ حيت كيجيو ف بلايص كثر.',
+    'شنو اللي كيقرر الشكل؟ phonological: الأصوات (cats / dogs، a / an، impossible / illegal). morphological: النوع ديال الكلمة (فالإيطالية على حساب التصريف). lexical: الكلمة براسها، ما كاين حتى قاعدة، خاصك تحفظ: oxen، children، sheep.',
+    'تمرن: bags [z] حيت [g] voiced. kissed [t] حيت [s] voiceless. dishes [ɪz] حيت [ʃ] sibilant. started [ɪd] حيت كتسالي بـ [t]. books [s] حيت [k] voiceless.',
+  ],
+  '3-7': [
+    'العمليات الأساسية باش نصاوبو كلمات: affixation (نزيدو prefix ولا suffix)، compounding (نجمعو جوج كلمات كاملين: toothbrush)، blending (نجمعو أطراف من جوج كلمات: smog)، clipping (نقطعو كلمة طويلة: exam)، acronym (الحروف اللولين كيتقراو ككلمة: NASA)، initialism (كيتقراو حرف بحرف: BBC)، conversion (الكلمة كتبدل النوع بلا ما تبدل الشكل: to google)، backformation (edit من editor).',
+    'ما تخلطش: compounding كلمات كاملين، blending قطع من الكلمات. clipping كتقطع كلمة وحدة، blending كتخلط جوج. clipping كتخلي نفس المعنى والنوع، backformation كتعطي نوع جديد بحيدان لاحقة ماشي حقيقية. acronym كيتقرا ككلمة، initialism حرف بحرف.',
+    'ف الـ compound النجليزي، الكلمة اللي على اليمين هي الـ head: هي اللي كتعطي النوع والمعنى الأساسي. chocolate milk هو حليب، و milk chocolate هي شكلاط. والنبر كيكون على الجزء اللول: GREENhouse.',
+    'تبديلات داخل الكلمة: reduplication: نعاودو الكلمة ولا جزء منها (شوية شوية، bye-bye). ablaut: نبدلو الصائت (sing / sang / sung، foot / feet). suppletion: كلمة أخرى كاملة (go / went، good / better)، ولا جزئية (buy / bought). وكاين حتى تبديل النبر.',
+    'تمرن: brunch = blending. phone = clipping. football = compounding. to google = conversion (اسم ← فعل). UNESCO = acronym. edit = backformation. went = suppletion. sang = ablaut.',
+  ],
+  '3-8': [
+    'الطريقة ديال القسم: 1) لقى الجذر (commitments → commit). 2) زيد الـ derivational morphemes واحد بواحد، اللي قريب للجذر اللول (commit + ment). 3) زيد الـ inflectional فاللخر (commitment + s). 4) رسم الشجرة: الجذر لتحت والكلمة كاملة لفوق، وكل نقطة فيها النوع ديالها. ومن هنا تفهم علاش *commitsment غالطة.',
+    'الترتيب مهم حيت كل affix كيختار نوع معين: -able خاصها فعل (lock + able)، و un- ديال "ماشي" خاصها صفة (un + happy)، و un- ديال "رجع العكس" خاصها فعل (un + lock). unsystematic صحيحة حيت systematic صفة، ولكن ما كاينش *unsystem.',
+    'unlockable عندها جوج معاني على حساب الترتيب: un + (lockable) = ما يمكنش يتسد. (unlock) + able = يمكن يتحل. القطعة اللي تزادت اللخرة هي اللي كتعطي المعنى الأساسي. الأستاذ كيسمي هادا lexical ambiguity.',
+    'الشجرة تقدر تكتبها فسطر واحد بالأقواس: [A un [A [V lock] able]]. كل قوس كيتحل هو نقطة فالشجرة. مثال: humid (صفة) → humidify (فعل) → dehumidify (فعل) → dehumidifier (اسم) → dehumidifiers (اسم، جمع).',
+  ],
+  '3-9': [
+    'الطريقة: 1) لقى جوج كلمات كيختالفو ف معنى واحد (house و my house). 2) لقى الفرق فالشكل (ni- = my). 3) تأكد بزوج آخر. 4) كتب القاعدة: شنو المعنى، شنو تبدل، فين (قبل ولا مورا)، وشي شروط خاصة.',
+    'مثال (Aztec): no- = ديالي (my)، mo- = ديالك (your)، i- = ديالو (his)، هادو prefixes. و -mes = جمع، suffix. إذن mopelomes = الكلاب ديالك.',
+    'جرب (Isleta): te- = أنا، a- = نتا، mi- = هو. mi = مشى، wan = جا. -ban = ماضي، -hi = مستقبل، -ay = كان كي... الترتيب: الفاعل + الفعل + الزمن. إذن temihi = غادي نمشي.',
+    'معطيات أخرى خاصك تعرفها: الإندونيسية كتعاود الكلمة للجمع (rumahrumah = reduplication). Bontoc كتدخل -um- وسط الكلمة (infix). التركية كتزيد لاحقة لكل معنى (ev-ler-in). والفرنسية je mange و ils mangent كيتنطقو بحال بحال (zero morpheme فالنطق).',
+    'أنواع اللغات: analytic: كل كلمة فيها مورفيم واحد (الصينية). agglutinating: بزاف ديال اللواحق، كل وحدة بمعنى واحد وساهل تفرقهم (التركية). fusional: لاحقة وحدة فيها بزاف ديال المعاني (اللاتينية). polysynthetic: جملة كاملة ف كلمة وحدة.',
+  ],
+};

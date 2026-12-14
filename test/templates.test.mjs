@@ -34,6 +34,21 @@ test('lesson page has every block', () => {
   assert.ok(html.includes('../assets/site.css'));
 });
 
+test('a section with Darija gets a closed Arabic box', () => {
+  const l = { ...lesson, sections: [{ h: 'Lips', html: '<p>x</p>', ar: 'الشفايف <ب>' }, { h: 'Teeth', html: '<p>y</p>' }] };
+  const html = renderLesson(l, { partTitle: 'Phonetics', index: 3, total: 7 });
+  assert.equal((html.match(/<details class="ar-box">/g) || []).length, 1);
+  assert.ok(html.includes('<summary>شرح بالدارجة</summary><p dir="rtl" lang="ar">الشفايف &lt;ب&gt;</p></details></section>'));
+});
+
+test('English and IPA inside Darija keep left-to-right order', () => {
+  const l = { ...lesson, sections: [{ h: 'Rule', html: '', ar: 'القاعدة: /s/ → [ʃ] / _ i. و -ing لاصقة (suffix)، و 1) ف [p]' }] };
+  const html = renderLesson(l, { partTitle: 'Phonology', index: 3, total: 9 });
+  assert.ok(html.includes('القاعدة: <bdi dir="ltr">/s/ → [ʃ] / _ i</bdi>. و <bdi dir="ltr">-ing</bdi> لاصقة <bdi dir="ltr">(suffix)</bdi>، و 1) ف <bdi dir="ltr">[p]</bdi></p>'));
+  const mixed = renderLesson({ ...lesson, sections: [{ h: 'x', html: '', ar: 'حذف). V = صائت (bad طويلة على bat).' }] }, { partTitle: 'P', index: 1, total: 1 });
+  assert.ok(mixed.includes('حذف). <bdi dir="ltr">V</bdi> = صائت (<bdi dir="ltr">bad</bdi> طويلة على <bdi dir="ltr">bat</bdi>).</p>'));
+});
+
 test('video slot is a facade with a plain fallback link', () => {
   const s = videoSlot('abc123', 'Title');
   assert.ok(s.includes('data-yt="abc123"'));

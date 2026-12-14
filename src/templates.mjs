@@ -1,6 +1,21 @@
 // Page templates. Content strings are authored by us (trusted HTML); plain-text fields are escaped.
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ar = s => s ? `<bdi dir="rtl" lang="ar">${esc(s)}</bdi>` : '';
+// Darija text: each English/IPA run is isolated left-to-right, or the browser reorders rules like /s/ → [ʃ] / _ i.
+// Punctuation at a run's edges stays with the Arabic; a bracket stays inside only if its partner is inside too.
+const arText = s => String(s).split(/([^؀-ۿ]+)/).map((run, i) => {
+  if (i % 2 === 0 || !/[A-Za-zÀ-˿]/.test(run)) return esc(run);
+  const bal = t => t.split('(').length - t.split(')').length;
+  let a = 0, b = run.length;
+  for (;;) {
+    const t = run.slice(a, b), num = t.match(/^\d+\)\s*/);
+    if (num) a += num[0].length;
+    else if (/^[\s:.!?,=)]/.test(t) || (t[0] === '(' && bal(t) > 0)) a++;
+    else if (/[\s:.!?,=(]$/.test(t) || (t.endsWith(')') && bal(t) < 0)) b--;
+    else break;
+  }
+  return `${esc(run.slice(0, a))}<bdi dir="ltr">${esc(run.slice(a, b))}</bdi>${esc(run.slice(b))}`;
+}).join('');
 const numHtml = num => { const [a, b] = String(num).split('.'); return b ? `${esc(a)}<small>.${esc(b)}</small>` : esc(a); };
 const strip = s => String(s ?? '').replace(/<[^>]+>/g, '');
 
@@ -126,7 +141,7 @@ export function renderLesson(l, { prev, next, partTitle, index, total }) {
 ${q.choices.map((c, j) => `<label><input type="radio" name="q${i}" value="${j}"><span>${c}</span></label>`).join('')}
 <p class="why" hidden>${q.why}</p>
 </fieldset>`).join('');
-  const sections = l.sections.map((s, i) => `<section class="block reveal" id="s${i + 1}">${s.h ? `<div class="shead"><span class="sn">${String(i + 1).padStart(2, '0')}</span><h2>${esc(s.h)}</h2></div>` : ''}${s.html}</section>`).join('');
+  const sections = l.sections.map((s, i) => `<section class="block reveal" id="s${i + 1}">${s.h ? `<div class="shead"><span class="sn">${String(i + 1).padStart(2, '0')}</span><h2>${esc(s.h)}</h2></div>` : ''}${s.html}${s.ar ? `<details class="ar-box"><summary>شرح بالدارجة</summary><p dir="rtl" lang="ar">${arText(s.ar)}</p></details>` : ''}</section>`).join('');
   const toc = l.sections.filter(s => s.h).length > 2 ? `<nav class="toc" aria-label="On this page">${l.sections.map((s, i) => s.h ? `<a href="#s${i + 1}"><b>${String(i + 1).padStart(2, '0')}</b>${esc(s.h)}</a>` : '').join('')}</nav>` : '';
   const stage = l.widget ? `<div class="stage zellige reveal" data-widget="${esc(l.widget)}"${l.widgetData ? ` data-config="${esc(JSON.stringify(l.widgetData))}"` : ''}><span class="k">${esc(l.widgetLabel || 'Try it')}</span><noscript><p>This interactive part needs JavaScript.</p></noscript></div>` : '';
   const vid = l.video ? videoSlot(typeof l.video === 'string' ? l.video : l.video.id, l.video.title || 'Watch the video') : '';

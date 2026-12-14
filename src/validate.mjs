@@ -14,3 +14,13 @@ export function validateLesson(l) {
   });
   return e;
 }
+
+// Darija explanations live in src/content/darija/, one line per section, in section order.
+export function attachDarija(l, lines) {
+  const n = l?.sections?.length ?? 0;
+  if (!Array.isArray(lines) || lines.length !== n) return [`${l?.id}: needs ${n} Darija lines, has ${lines?.length ?? 0}`];
+  const empty = lines.findIndex(t => typeof t !== 'string' || !t.trim());
+  if (empty >= 0) return [`${l.id}: Darija line ${empty + 1} is empty`];
+  lines.forEach((t, i) => { l.sections[i].ar = t; });
+  return [];
+}

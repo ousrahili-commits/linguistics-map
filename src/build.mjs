@@ -2,7 +2,7 @@ import { readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { parts } from './content/parts.mjs';
-import { validateLesson } from './validate.mjs';
+import { validateLesson, attachDarija } from './validate.mjs';
 import { renderHome, renderLesson, renderExamHome, renderTraps, renderModels, renderMock, renderGlossary } from './templates.mjs';
 import { mock, glossary } from './content/exam.mjs';
 import { buildSearchIndex } from '../assets/core.js';
@@ -15,10 +15,13 @@ const outDir = arg('--out', resolve(here, '..'));
 const lessonsDir = join(contentDir, 'lessons');
 const lessons = {};
 const errors = [];
+const darijaDir = join(contentDir, 'darija');
+const darija = {};
+if (existsSync(darijaDir)) for (const f of readdirSync(darijaDir).filter(f => f.endsWith('.mjs'))) Object.assign(darija, (await import(pathToFileURL(join(darijaDir, f)).href)).default);
 if (existsSync(lessonsDir)) {
   for (const f of readdirSync(lessonsDir).filter(f => f.endsWith('.mjs')).sort()) {
     const l = (await import(pathToFileURL(join(lessonsDir, f)).href)).default;
-    errors.push(...validateLesson(l));
+    errors.push(...validateLesson(l), ...attachDarija(l, darija[l.id]));
     lessons[l.id] = l;
   }
 }
